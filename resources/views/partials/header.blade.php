@@ -162,7 +162,7 @@
                         @foreach ($item['children'] as $child)
                             <a
                                 href="{{ Route::has($child['route']) ? route($child['route']) : '#' }}"
-                                class="rounded-md px-3 py-1.5 text-sm {{ Route::is($child['route']) ? 'bg-white font-semibold text-primary-600 shadow-sm' : 'text-slate-500 hover:bg-white hover:text-primary-600' }}"
+                                class="block rounded-md px-3 py-3 text-sm {{ Route::is($child['route']) ? 'bg-white font-semibold text-primary-600 shadow-sm' : 'text-slate-700 hover:bg-white hover:text-primary-600' }}"
                             >
                                 {{ $child['label'] }}
                             </a>

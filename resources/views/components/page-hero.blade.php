@@ -16,7 +16,7 @@
     'imagePosition' => 'object-left',
 ])
 
-<section class="relative overflow-hidden" style="min-height: 420px">
+<section class="relative overflow-hidden sm:min-h-[420px]">
     <div class="absolute inset-0">
         @if($imageUrl)
             <img
@@ -24,8 +24,7 @@
                 alt=""
                 width="2170" height="725"
                 fetchpriority="high"
-                class="h-full w-full object-cover"
-                style="object-position: right top"
+                class="h-full w-full object-cover object-[70%_center] sm:object-right-top"
             >
         @else
             <x-picture
@@ -34,14 +33,13 @@
                 width="1600" height="535"
                 :eager="true"
                 :hero="true"
-                class="h-full w-full object-cover"
-                style="object-position: right top"
+                class="h-full w-full object-cover object-[70%_center] sm:object-right-top"
             />
         @endif
         <div class="absolute inset-0 bg-primary-950/55 sm:bg-gradient-to-r sm:from-navy-950/70 sm:via-navy-900/35 sm:to-transparent"></div>
     </div>
 
-    <div class="relative mx-auto max-w-7xl px-4 py-28 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
+    <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-32 lg:px-8 lg:py-36">
         @if(count($breadcrumb))
             <nav aria-label="Fil d'Ariane" class="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate-300">
                 @foreach ($breadcrumb as $i => $crumb)
