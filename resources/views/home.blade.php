@@ -237,18 +237,6 @@
             </li>
         @endforeach
     </ol>
-
-    <div class="mt-8">
-        <x-inline-cta
-            variant="dark"
-            icon="paper-plane"
-            :title="__('Prêt à nous soumettre votre situation ?')"
-            :button-label="__('Faire une pré-saisine')"
-            :button-href="route('presaisine.index')"
-        >
-            La pré-saisine est gratuite et vous oriente en quelques minutes vers la bonne démarche.
-        </x-inline-cta>
-    </div>
 </section>
 
 {{-- ============ MISSION SPLIT ============ --}}
@@ -653,6 +641,20 @@
     </div>
 
     @include('partials.partners-grid')
+</section>
+
+{{-- ============ CLOSING CTA ============ --}}
+{{-- Last before the footer, as the call to action closes every other page. --}}
+<section class="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16 lg:px-8">
+        <x-inline-cta
+            variant="dark"
+            icon="paper-plane"
+            :title="__('Prêt à nous soumettre votre situation ?')"
+            :button-label="__('Faire une pré-saisine')"
+            :button-href="route('presaisine.index')"
+        >
+            La pré-saisine est gratuite et vous oriente en quelques minutes vers la bonne démarche.
+        </x-inline-cta>
 </section>
 
 @endsection
