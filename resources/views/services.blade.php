@@ -81,7 +81,7 @@
                     </p>
                 </div>
 
-                <x-button :href="route('presaisine.index')" variant="primary" class="shrink-0 self-start lg:self-end !bg-white !text-primary-700 hover:!bg-slate-100">
+                <x-button :href="route('presaisine.index')" variant="light" class="shrink-0 self-start lg:self-end">
                     Faire une pré-saisine
                 </x-button>
             </div>

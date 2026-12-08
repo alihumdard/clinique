@@ -9,6 +9,9 @@
         'primary' => 'bg-primary-600 text-white hover:bg-primary-700',
         'outline' => 'border border-primary-600 bg-white text-primary-600 hover:bg-primary-50',
         'text' => 'text-primary-600 hover:text-primary-700',
+        // For a dark band: its own white, rather than a blue button forced
+        // white with !important, which a page capture drew text-less.
+        'light' => 'bg-white text-primary-700 hover:bg-slate-100',
     ];
 
     $base = $variant === 'text'

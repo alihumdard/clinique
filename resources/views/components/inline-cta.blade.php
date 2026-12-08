@@ -11,7 +11,7 @@
                 <p class="mt-1 text-sm text-primary-100">{{ $slot }}</p>
             </div>
         </div>
-        <x-button :href="$buttonHref" variant="primary" class="shrink-0 !bg-white !text-primary-700 hover:!bg-slate-100">{{ $buttonLabel }}</x-button>
+        <x-button :href="$buttonHref" variant="light" class="shrink-0">{{ $buttonLabel }}</x-button>
     </div>
 @elseif($variant === 'amber')
     <div class="flex flex-col items-center gap-5 rounded-xl bg-amber-50 p-6 sm:flex-row sm:justify-between">
