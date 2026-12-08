@@ -25,14 +25,16 @@
 
 @if($size === 'large')
     <div {{ $attributes->merge(['class' => 'flex flex-col rounded-lg border border-slate-200 bg-white overflow-hidden sm:flex-row']) }}>
-        <div class="h-56 w-full shrink-0 overflow-hidden sm:h-full sm:w-44">
+        {{-- Wide enough for a landscape photo to show whole: the Clinic sends
+             room shots, not portraits, and a 176px column cut them in half. --}}
+        <div class="aspect-[5/4] w-full shrink-0 overflow-hidden sm:aspect-auto sm:w-72">
             @if($src)
                 <img
                     src="{{ $src }}"
                     alt="{{ $name }}"
-                    class="h-full w-full object-cover object-top"
+                    class="h-full w-full object-cover"
                     loading="lazy"
-                    width="176" height="250"
+                    width="288" height="230"
                 >
             @else
                 <span class="flex h-full w-full items-center justify-center bg-primary-50 text-2xl font-bold text-primary-600" aria-hidden="true">{{ $initials }}</span>
