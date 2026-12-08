@@ -168,7 +168,7 @@
     @endif
 
     {{-- ============ INLINE CTA ============ --}}
-    <section class="mx-auto max-w-7xl px-4 pb-12 sm:pb-16 sm:px-6 lg:px-8">
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <x-inline-cta
             icon="users"
             :title="__('Vous souhaitez rejoindre la Clinique ?')"
