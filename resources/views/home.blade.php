@@ -17,10 +17,10 @@
     {{-- Photo (full-bleed to viewport edge, independent of the content max-width) --}}
     <div class="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
         <x-picture
-            path="photos/hero-accueil"
+            path="placeholders/hero-fsjp"
             alt=""
-            width="1200"
-            height="989"
+            width="921"
+            height="759"
             eager
             class="absolute inset-0 h-full w-full object-cover object-center"
             aria-hidden="true"
@@ -33,10 +33,10 @@
         {{-- Mobile/tablet: photo as the hero's own background, behind the text --}}
         <div class="absolute inset-0 lg:hidden">
             <x-picture
-                path="photos/hero-accueil"
+                path="placeholders/hero-fsjp"
                 alt=""
-                width="1200"
-                height="989"
+                width="921"
+                height="759"
                 eager
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 aria-hidden="true"
