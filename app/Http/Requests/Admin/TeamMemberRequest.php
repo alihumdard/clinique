@@ -11,7 +11,7 @@ class TeamMemberRequest extends FormRequest
     /** The groups the public team page is divided into. */
     public const DEPARTMENTS = [
         'direction' => 'Direction',
-        'enseignants' => 'Enseignants encadrants',
+        'enseignants' => 'Encadrants',
         'etudiants' => 'Étudiants membres',
         'administratif' => 'Personnel administratif et technique',
     ];

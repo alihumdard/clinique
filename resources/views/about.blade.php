@@ -6,7 +6,7 @@
 @section('content')
 
     <x-page-hero
-        image="placeholders/about-hero"
+        image="photos/hero-presentation"
         imagePosition="object-right"
         :title="__('Présentation de la Clinique')"
         subtitle="Une structure universitaire d'assistance juridique gratuite, créée au sein de la FSJP-UAM pour rapprocher le droit des citoyens."
@@ -38,9 +38,9 @@
             </div>
 
             <x-picture
-                path="placeholders/about-presentation"
-                alt="Bâtiment de la Faculté des Sciences Juridiques et Politiques"
-                width="1384" height="1136"
+                path="photos/locaux-vue-2"
+                alt="Les locaux de la Clinique Juridique, au Centre polyvalent d'écoute et d'orientation"
+                width="1600" height="1066"
                 class="aspect-[3/2] w-full rounded-xl object-cover"
             />
         </div>
@@ -82,9 +82,9 @@
                 </div>
 
                 <x-picture
-                    path="placeholders/about-story"
-                    alt="Étudiants cliniciens devant la Faculté des Sciences Juridiques et Politiques"
-                    width="1495" height="1052"
+                    path="photos/sensibilisation-11"
+                    alt="Les cliniciens de la Clinique Juridique lors d'une séance de sensibilisation"
+                    width="1600" height="984"
                     class="aspect-[3/2] w-full rounded-xl object-cover"
                 />
             </div>
@@ -110,9 +110,9 @@
     <section class="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
             <x-picture
-                path="placeholders/about-institutional"
-                alt="Balance de la justice devant des livres de droit"
-                width="1536" height="1024"
+                path="photos/locaux-plaque"
+                alt="Plaque de la Clinique Juridique de la FSJP : « Pour des droits accessibles à tous »"
+                width="1600" height="861"
                 class="aspect-[3/2] w-full rounded-xl object-cover"
             />
 
@@ -141,6 +141,36 @@
                     </x-button>
                 </div>
             </div>
+        </div>
+    </section>
+
+    {{-- ============ NOS LOCAUX ============ --}}
+    <section class="mx-auto max-w-7xl px-4 pb-12 sm:pb-16 sm:px-6 lg:px-8">
+        <x-eyebrow>Nos locaux</x-eyebrow>
+        <h2 class="mt-2 text-3xl font-bold leading-tight text-slate-900">Le Centre polyvalent d'écoute et d'orientation</h2>
+        <p class="mt-4 max-w-3xl text-base leading-relaxed text-slate-600">
+            La Clinique accueille le public dans ses locaux : conseil juridique, assistance et orientation.
+        </p>
+
+        @php
+            $locaux = [
+                ['photos/locaux-centre-face', "Façade du Centre polyvalent d'écoute et d'orientation", 1066],
+                ['photos/locaux-entree', "Entrée de la Clinique Juridique", 982],
+                ['photos/locaux-salle-attente', "Salle d'accueil de la Clinique Juridique", 1121],
+                ['photos/locaux-panneau', "Panneau du Centre polyvalent d'écoute et d'orientation", 1066],
+            ];
+        @endphp
+
+        <div class="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            @foreach ($locaux as [$path, $alt, $height])
+                <x-picture
+                    :path="$path"
+                    :alt="$alt"
+                    width="1600" :height="$height"
+                    sizes="(min-width: 1024px) 300px, 50vw"
+                    class="aspect-[4/3] w-full rounded-xl object-cover"
+                />
+            @endforeach
         </div>
     </section>
 

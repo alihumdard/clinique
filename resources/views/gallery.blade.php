@@ -6,7 +6,7 @@
 @section('content')
 
     <x-page-hero
-        image="placeholders/gallery-hero"
+        image="photos/hero-galerie"
         imagePosition="object-right-top"
         image-position="object-left-top"
         :title="__('Galerie photos')"

@@ -6,10 +6,10 @@
 @section('content')
 
     <x-page-hero
-        image="placeholders/about-hero"
+        image="photos/hero-equipe"
         imagePosition="object-right-top"
         :title="__('Notre équipe')"
-        subtitle="Enseignants, étudiants cliniciens et personnel d'appui — une équipe pluridisciplinaire au service de la justice."
+        subtitle="Coordonnateur, encadrants et étudiants cliniciens — une équipe pluridisciplinaire au service de la justice."
         :breadcrumb="[
             ['label' => __('Accueil'), 'url' => route('home')],
             ['label' => __('La Clinique'), 'url' => route('about')],
@@ -27,8 +27,8 @@
                     <span class="block">au service des citoyens</span>
                 </h2>
                 <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-                    La Clinique Juridique FSJP-UAM est portée par une équipe d'enseignants-chercheurs
-                    encadrants, d'étudiants cliniciens en droit et d'un personnel d'appui. Ensemble, ils
+                    La Clinique Juridique FSJP-UAM est portée par une équipe d'enseignants-chercheurs, de magistrats et d'avocats
+                    encadrants et d'étudiants cliniciens en droit. Ensemble, ils
                     travaillent à offrir une assistance juridique gratuite et de qualité à toute personne
                     qui en a besoin.
                 </p>
@@ -36,11 +36,19 @@
 
             <div class="overflow-hidden rounded-xl border border-primary-100 bg-primary-50/60">
                 <div class="grid grid-cols-2 divide-x divide-y divide-primary-100">
+                    @php
+                        // A tile reading "0" says the Clinic has no staff;
+                        // until it lists some, the fourth tile counts the
+                        // whole team instead.
+                        $tileCounts = $counts->merge(['total' => $counts->sum()]);
+                    @endphp
                     @foreach ([
-                        ['icon' => 'book',      'key' => 'enseignants',   'title' => 'Enseignants encadrants',    'sub' => 'Experts en droit'],
-                        ['icon' => 'users',     'key' => 'etudiants',     'title' => 'Étudiants membres',         'sub' => 'Étudiants engagés'],
-                        ['icon' => 'user-plus', 'key' => 'direction',     'title' => 'Direction',                 'sub' => 'Responsables de la Clinique'],
-                        ['icon' => 'document',  'key' => 'administratif', 'title' => 'Personnel administratif',   'sub' => 'Membres de soutien'],
+                        ['icon' => 'book',      'key' => 'enseignants',   'title' => 'Encadrants',                'sub' => 'Enseignants et praticiens'],
+                        ['icon' => 'users',     'key' => 'etudiants',     'title' => 'Étudiants cliniciens',      'sub' => 'Étudiants engagés'],
+                        ['icon' => 'user-plus', 'key' => 'direction',     'title' => 'Coordination',              'sub' => 'Responsable de la Clinique'],
+                        ($counts['administratif'] ?? 0) > 0
+                            ? ['icon' => 'document', 'key' => 'administratif', 'title' => 'Personnel administratif', 'sub' => 'Membres de soutien']
+                            : ['icon' => 'users',    'key' => 'total',         'title' => "Membres de l'équipe",    'sub' => 'Au service des citoyens'],
                     ] as $s)
                     <div class="flex min-w-0 flex-col items-start gap-2.5 p-3.5 sm:p-6 lg:flex-row lg:items-center lg:gap-4">
                         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-primary-600 sm:h-14 sm:w-14">
@@ -49,8 +57,7 @@
                         <div class="min-w-0">
                             <p class="truncate text-xs text-slate-500">{{ $s['title'] }}</p>
                             <p class="text-lg font-bold text-slate-900 sm:text-2xl">
-                                {{ $counts[$s['key']] ?? 0 }}
-                                @if(($counts[$s['key']] ?? 0) > 0)<span class="text-primary-500">+</span>@endif
+                                {{ $tileCounts[$s['key']] ?? 0 }}
                             </p>
                             <p class="truncate text-xs text-slate-500">{{ $s['sub'] }}</p>
                         </div>
@@ -89,8 +96,8 @@
     {{-- ============ ENSEIGNANTS ENCADRANTS ============ --}}
     @if(($groups['enseignants'] ?? collect())->isNotEmpty())
         <section class="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
-            <x-eyebrow color="amber">Encadrement pédagogique</x-eyebrow>
-            <h2 class="mt-2 text-2xl font-bold text-slate-900">Enseignants-chercheurs encadrants</h2>
+            <x-eyebrow color="amber">Encadrement</x-eyebrow>
+            <h2 class="mt-2 text-2xl font-bold text-slate-900">Les encadrants</h2>
 
             <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($groups['enseignants'] as $member)
@@ -118,7 +125,6 @@
                         <h2 class="mt-2 text-2xl font-bold text-slate-900">Les étudiants cliniciens</h2>
                     </div>
                     <div class="flex items-center gap-3">
-                        <x-button :href="route('join')" variant="outline" size="sm" class="self-start sm:self-auto">{{ __('Voir tous les étudiants') }} →</x-button>
                         <x-button :href="route('join')" variant="primary" class="self-start rounded-full! sm:self-auto">{{ __('Rejoindre la Clinique') }}</x-button>
                     </div>
                 </div>

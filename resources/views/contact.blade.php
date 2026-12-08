@@ -6,7 +6,7 @@
 @section('content')
 
     <x-page-hero
-        image="placeholders/contact-hero"
+        image="photos/hero-contact"
         imagePosition="object-right-top"
         :title="__('Nous contacter')"
         subtitle="Permanences le mardi et le jeudi de 8 h 30 à 18 h 00 à la FSJP — ou écrivez-nous à tout moment."

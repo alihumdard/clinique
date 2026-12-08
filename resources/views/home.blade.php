@@ -17,7 +17,7 @@
     {{-- Photo (full-bleed to viewport edge, independent of the content max-width) --}}
     <div class="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
         <x-picture
-            path="placeholders/hero-fsjp"
+            path="photos/hero-accueil"
             alt=""
             width="921"
             height="759"
@@ -33,7 +33,7 @@
         {{-- Mobile/tablet: photo as the hero's own background, behind the text --}}
         <div class="absolute inset-0 lg:hidden">
             <x-picture
-                path="placeholders/hero-fsjp"
+                path="photos/hero-accueil"
                 alt=""
                 width="921"
                 height="759"
@@ -257,10 +257,10 @@
 
         <div class="relative overflow-hidden rounded-xl">
             <x-picture
-                path="placeholders/mission-consultation"
-                alt="Avocat signant un document juridique, balance de la justice en arrière-plan"
-                width="1456"
-                height="1080"
+                path="photos/sensibilisation-07"
+                alt="Cliniciens de la Clinique Juridique lors d'une séance de sensibilisation"
+                width="1600"
+                height="1066"
                 class="aspect-[4/3] w-full object-cover"
             />
 

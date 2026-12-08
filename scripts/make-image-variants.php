@@ -19,7 +19,11 @@
 $dryRun = in_array('--dry-run', $argv, true);
 $force = in_array('--force', $argv, true);
 
-$root = dirname(__DIR__).'/public/images/placeholders';
+// The placeholders, and the Clinic's own photos that replace them.
+$roots = [
+    dirname(__DIR__).'/public/images/placeholders',
+    dirname(__DIR__).'/public/images/photos',
+];
 
 /*
  * 200 covers a 48px sidebar thumbnail at twice the density, 400 a gallery
@@ -34,7 +38,13 @@ $made = 0;
 $skipped = 0;
 $bytes = 0;
 
-foreach (glob("{$root}/*.{jpg,jpeg,webp}", GLOB_BRACE) as $path) {
+$sources = array_merge(...array_map(
+    fn (string $root) => glob("{$root}/*.{jpg,jpeg,webp}", GLOB_BRACE) ?: [],
+    $roots
+));
+
+foreach ($sources as $path) {
+    $root = dirname($path);
     $name = pathinfo($path, PATHINFO_FILENAME);
     $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
 

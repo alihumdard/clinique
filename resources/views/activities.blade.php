@@ -6,7 +6,7 @@
 @section('content')
 
     <x-page-hero
-        image="placeholders/webtv-show-hero"
+        image="photos/hero-activites"
         imagePosition="object-right-top"
         :title="__('Activités et caravanes juridiques')"
         subtitle="Caravanes juridiques, sensibilisations et rencontres communautaires pour rapprocher le droit des citoyens."
