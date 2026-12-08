@@ -52,4 +52,26 @@ class Partner extends Model
     {
         return $this->imageUrl($this->logo, 'placeholders/partner-placeholder');
     }
+
+    /**
+     * The logo's address, or null for a partner without one.
+     *
+     * Two kinds of value share the column: a bare name ("uam") is one of
+     * the artwork files bundled under public/images/partners, while an
+     * upload is a path with a folder and an extension. The grid on the home
+     * page read every value as a bundled name, so an uploaded logo was
+     * asked for at images/partners/images/partenaires/….png — a 404.
+     */
+    public function logoSrc(): ?string
+    {
+        if (blank($this->logo)) {
+            return null;
+        }
+
+        if (! str_contains($this->logo, '/') && ! str_contains($this->logo, '.')) {
+            return asset("images/partners/{$this->logo}.png");
+        }
+
+        return \App\Support\Media::url($this->logo);
+    }
 }

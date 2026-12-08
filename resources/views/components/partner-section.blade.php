@@ -24,7 +24,7 @@
                 size="lg"
                 :name="$partner->name"
                 :subtitle="$partner->description"
-                :logoUrl="$partner->logo ? \App\Support\Media::url($partner->logo) : null"
+                :logoUrl="$partner->logoSrc()"
                 :href="$partner->website"
             />
         @endif

@@ -14,7 +14,7 @@
                 size="lg"
                 :name="$partner->name"
                 :subtitle="$partner->description"
-                :logo="$partner->logo"
+                :logoUrl="$partner->logoSrc()"
                 :href="$partner->website"
             />
         @endforeach

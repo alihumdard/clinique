@@ -151,7 +151,7 @@
                                         <span class="flex h-11 w-14 items-center justify-center rounded-md border border-slate-200 bg-white px-1">
                                             @if($partner->logo)
                                                 <img
-                                                    src="{{ asset('images/partners/'.$partner->logo.'.png') }}"
+                                                    src="{{ $partner->logoSrc() }}"
                                                     alt=""
                                                     loading="lazy"
                                                     class="max-h-9 max-w-full object-contain"
@@ -280,7 +280,7 @@
                 <div class="mt-1.5 flex items-center gap-3">
                     <span class="flex h-14 w-20 shrink-0 items-center justify-center rounded-md border border-slate-200 bg-white px-1">
                         @if($partner->logo)
-                            <img src="{{ asset('images/partners/'.$partner->logo.'.png') }}" alt="" class="max-h-11 max-w-full object-contain">
+                            <img src="{{ $partner->logoSrc() }}" alt="" class="max-h-11 max-w-full object-contain">
                         @else
                             <span class="text-[10px] font-bold text-slate-500">{{ mb_strtoupper(mb_substr($partner->name, 0, 4)) }}</span>
                         @endif
