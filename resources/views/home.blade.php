@@ -512,7 +512,9 @@
 
     <div class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-3">
 
-        <div class="rounded-xl border border-slate-200 bg-white p-6">
+        {{-- Each card ends on an action pinned to its foot, so the three line
+             up instead of two running short beside the third. --}}
+        <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
             <x-icon-badge size="sm"><x-icon name="clock" class="h-5 w-5" /></x-icon-badge>
             <h3 class="mt-4 text-base font-bold text-slate-900">Horaires des permanences</h3>
 
@@ -526,26 +528,33 @@
             </dl>
 
             <p class="mt-3 text-sm text-slate-500">{{ config('clinique.hours.closed') }}</p>
+            <p class="mb-6 mt-3 text-sm leading-relaxed text-slate-600">En dehors des permanences, la pré-saisine en ligne reste ouverte à tout moment.</p>
+
+            <x-button :href="route('presaisine.index')" variant="outline" class="mt-auto w-full justify-center">
+                Faire une pré-saisine
+            </x-button>
         </div>
 
-        <div class="rounded-xl border border-slate-200 bg-white p-6">
+        <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
             <x-icon-badge size="sm"><x-icon name="map-pin" class="h-5 w-5" /></x-icon-badge>
             <h3 class="mt-4 text-base font-bold text-slate-900">Adresse du local</h3>
 
-            <address class="mt-3 text-sm not-italic leading-relaxed text-slate-600">
+            <address class="mb-6 mt-3 text-sm not-italic leading-relaxed text-slate-600">
                 {{ config('clinique.contact.address.line1') }}<br>
                 {{ config('clinique.contact.address.line2') }}<br>
                 {{ config('clinique.contact.address.line3') }}, {{ config('clinique.contact.address.city') }}
             </address>
 
-            <p class="mt-3 text-sm text-slate-500">{{ config('clinique.hours.note') }}</p>
+            <x-button href="https://www.google.com/maps/search/?api=1&query={{ urlencode('Faculté des Sciences Juridiques et Politiques, Université Abdou Moumouni, Niamey, Niger') }}" target="_blank" rel="noopener noreferrer" variant="outline" class="mt-auto w-full justify-center">
+                Voir sur la carte
+            </x-button>
         </div>
 
-        <div class="rounded-xl bg-primary-50/60 p-6">
+        <div class="flex flex-col rounded-xl border border-primary-100 bg-primary-50/60 p-6">
             <x-icon-badge size="sm" class="!bg-white"><x-icon name="phone" class="h-5 w-5" /></x-icon-badge>
             <h3 class="mt-4 text-base font-bold text-slate-900">Nous joindre</h3>
 
-            <ul class="mt-3 space-y-2.5 text-sm">
+            <ul class="mb-6 mt-3 space-y-2.5 text-sm">
                 <li>
                     <a href="tel:{{ config('clinique.contact.phone.tel') }}" class="inline-flex items-center gap-2 font-semibold text-primary-700 hover:text-primary-800">
                         <x-icon name="phone" class="h-4 w-4 shrink-0" />
@@ -571,7 +580,7 @@
                 </li>
             </ul>
 
-            <x-button :href="route('contact')" variant="primary" class="mt-5 w-full justify-center">
+            <x-button :href="route('contact')" variant="primary" class="mt-auto w-full justify-center">
                 Nous contacter
             </x-button>
         </div>
