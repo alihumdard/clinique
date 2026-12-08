@@ -99,10 +99,10 @@
             <x-eyebrow>Encadrement</x-eyebrow>
             <h2 class="mt-2 text-2xl font-bold text-slate-900">Les encadrants</h2>
 
-            <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($groups['enseignants'] as $member)
                     <x-profile-card
-                        size="horizontal"
+                        size="card"
                         :image-url="$member->hasPhoto() ? $member->photoUrl() : null"
                         :name="$member->name"
                         :role="$member->role"
@@ -129,7 +129,7 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
                     @foreach ($groups['etudiants'] as $member)
                         <x-profile-card
                             size="compact"

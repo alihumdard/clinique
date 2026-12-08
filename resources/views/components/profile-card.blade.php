@@ -61,6 +61,34 @@
             </div>
         </div>
     </div>
+@elseif($size === 'card')
+    {{-- Photo on top at the 3:2 the Clinic's photos are taken in, so they
+         show whole; the narrow side column of 'horizontal' cut them. --}}
+    <div {{ $attributes->merge(['class' => 'flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white']) }}>
+        @if($src)
+            <img
+                src="{{ $src }}"
+                alt="{{ $name }}"
+                class="aspect-[3/2] w-full object-cover"
+                loading="lazy" width="450" height="300"
+            >
+        @else
+            <span class="flex aspect-[3/2] w-full items-center justify-center bg-primary-50 text-2xl font-bold text-primary-600" aria-hidden="true">{{ $initials }}</span>
+        @endif
+        <div class="p-4">
+            <p class="font-bold text-slate-900">{{ $name }}</p>
+            <p class="mt-0.5 text-sm font-medium text-primary-600">{{ $role }}</p>
+            @if($bio)
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ $bio }}</p>
+            @endif
+            @if($email)
+                <a href="mailto:{{ $email }}" class="mt-3 inline-flex items-center gap-1.5 text-sm text-primary-600 hover:underline">
+                    <x-icon name="mail" class="h-4 w-4" />
+                    {{ $email }}
+                </a>
+            @endif
+        </div>
+    </div>
 @elseif($size === 'horizontal')
     <div {{ $attributes->merge(['class' => 'flex overflow-hidden rounded-lg border border-slate-200 bg-white']) }}>
         @if($src)
@@ -93,11 +121,11 @@
                 src="{{ $src }}"
                 alt="{{ $name }}"
                 class="w-full object-cover object-top"
-                style="aspect-ratio: 5/6;"
-                loading="lazy" width="200" height="240"
+                style="aspect-ratio: 3/4;"
+                loading="lazy" width="240" height="320"
             >
         @else
-            <span class="flex w-full items-center justify-center bg-primary-50 text-xl font-bold text-primary-600" style="aspect-ratio: 5/6;" aria-hidden="true">{{ $initials }}</span>
+            <span class="flex w-full items-center justify-center bg-primary-50 text-xl font-bold text-primary-600" style="aspect-ratio: 3/4;" aria-hidden="true">{{ $initials }}</span>
         @endif
         <div class="px-3 py-2.5">
             <p class="text-sm font-semibold leading-snug text-slate-900">{{ $name }}</p>
