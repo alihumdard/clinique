@@ -19,8 +19,8 @@
         <x-picture
             path="photos/hero-accueil"
             alt=""
-            width="921"
-            height="759"
+            width="1200"
+            height="989"
             eager
             class="absolute inset-0 h-full w-full object-cover object-center"
             aria-hidden="true"
@@ -35,8 +35,8 @@
             <x-picture
                 path="photos/hero-accueil"
                 alt=""
-                width="921"
-                height="759"
+                width="1200"
+                height="989"
                 eager
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 aria-hidden="true"
