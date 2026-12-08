@@ -26,7 +26,13 @@ class Media
         }
 
         if (self::isPlaceholder($path)) {
-            return asset("images/{$path}.jpg");
+            // The server lets browsers keep images for a month, so a file
+            // replaced under the same name went on showing the old copy.
+            // Its modification time in the URL changes when the file does.
+            $file = public_path("images/{$path}.jpg");
+            $version = is_file($file) ? '?v='.filemtime($file) : '';
+
+            return asset("images/{$path}.jpg").$version;
         }
 
         return Storage::disk('public')->url($path);
