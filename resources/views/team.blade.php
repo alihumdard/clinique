@@ -21,7 +21,7 @@
     <section class="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
             <div>
-                <x-eyebrow color="amber">Qui sommes-nous ?</x-eyebrow>
+                <x-eyebrow>Qui sommes-nous ?</x-eyebrow>
                 <h2 class="mt-2 text-3xl font-bold leading-tight text-slate-900">
                     Une équipe pluridisciplinaire
                     <span class="block">au service des citoyens</span>
@@ -72,7 +72,7 @@
     @if(($groups['direction'] ?? collect())->isNotEmpty())
         <section class="bg-slate-50 py-12 sm:py-16">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <x-eyebrow color="amber">Coordination</x-eyebrow>
+                <x-eyebrow>Coordination</x-eyebrow>
                 <h2 class="mt-2 text-2xl font-bold text-slate-900">Coordinateur de la Clinique Juridique</h2>
 
                 <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -96,7 +96,7 @@
     {{-- ============ ENSEIGNANTS ENCADRANTS ============ --}}
     @if(($groups['enseignants'] ?? collect())->isNotEmpty())
         <section class="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
-            <x-eyebrow color="amber">Encadrement</x-eyebrow>
+            <x-eyebrow>Encadrement</x-eyebrow>
             <h2 class="mt-2 text-2xl font-bold text-slate-900">Les encadrants</h2>
 
             <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -121,7 +121,7 @@
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <x-eyebrow color="amber">Étudiants cliniciens</x-eyebrow>
+                        <x-eyebrow>Étudiants cliniciens</x-eyebrow>
                         <h2 class="mt-2 text-2xl font-bold text-slate-900">Les étudiants cliniciens</h2>
                     </div>
                     <div class="flex items-center gap-3">
@@ -148,7 +148,7 @@
     {{-- ============ PERSONNEL ADMINISTRATIF ============ --}}
     @if(($groups['administratif'] ?? collect())->isNotEmpty())
         <section class="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
-            <x-eyebrow color="amber">Personnel d'appui</x-eyebrow>
+            <x-eyebrow>Personnel d'appui</x-eyebrow>
             <h2 class="mt-2 text-2xl font-bold text-slate-900">Personnel d'appui administratif et technique</h2>
 
             <div class="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3">
