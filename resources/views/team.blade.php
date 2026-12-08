@@ -99,7 +99,7 @@
             <x-eyebrow>Encadrement</x-eyebrow>
             <h2 class="mt-2 text-2xl font-bold text-slate-900">Les encadrants</h2>
 
-            <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
                 @foreach ($groups['enseignants'] as $member)
                     <x-profile-card
                         size="card"

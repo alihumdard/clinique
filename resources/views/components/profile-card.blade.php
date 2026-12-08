@@ -62,27 +62,28 @@
         </div>
     </div>
 @elseif($size === 'card')
-    {{-- Photo on top at the 3:2 the Clinic's photos are taken in, so they
-         show whole; the narrow side column of 'horizontal' cut them. --}}
+    {{-- Photo on top at 4:3, close to the 3:2 the Clinic's photos are taken
+         in, so little is cut; small enough for four to a row however many
+         members are listed. The narrow side column of 'horizontal' cut them. --}}
     <div {{ $attributes->merge(['class' => 'flex flex-col overflow-hidden rounded-lg border border-slate-200 bg-white']) }}>
         @if($src)
             <img
                 src="{{ $src }}"
                 alt="{{ $name }}"
-                class="aspect-[3/2] w-full object-cover"
-                loading="lazy" width="450" height="300"
+                class="aspect-[4/3] w-full object-cover"
+                loading="lazy" width="300" height="225"
             >
         @else
-            <span class="flex aspect-[3/2] w-full items-center justify-center bg-primary-50 text-2xl font-bold text-primary-600" aria-hidden="true">{{ $initials }}</span>
+            <span class="flex aspect-[4/3] w-full items-center justify-center bg-primary-50 text-2xl font-bold text-primary-600" aria-hidden="true">{{ $initials }}</span>
         @endif
-        <div class="p-4">
-            <p class="font-bold text-slate-900">{{ $name }}</p>
-            <p class="mt-0.5 text-sm font-medium text-primary-600">{{ $role }}</p>
+        <div class="p-3.5">
+            <p class="text-sm font-bold leading-snug text-slate-900">{{ $name }}</p>
+            <p class="mt-0.5 text-xs font-medium text-primary-600">{{ $role }}</p>
             @if($bio)
-                <p class="mt-2 text-sm leading-relaxed text-slate-600">{{ $bio }}</p>
+                <p class="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-500" title="{{ $bio }}">{{ $bio }}</p>
             @endif
             @if($email)
-                <a href="mailto:{{ $email }}" class="mt-3 inline-flex items-center gap-1.5 text-sm text-primary-600 hover:underline">
+                <a href="mailto:{{ $email }}" class="mt-2 inline-flex items-center gap-1.5 text-xs text-primary-600 hover:underline">
                     <x-icon name="mail" class="h-4 w-4" />
                     {{ $email }}
                 </a>
