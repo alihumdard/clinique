@@ -88,7 +88,9 @@
                 data-submit-on-change
                 class="rounded-lg border border-slate-200 py-2 pl-3 pr-8 text-sm text-slate-700 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
             >
-                @foreach ([10, 25, 50] as $size)
+                {{-- A screen whose default is 12 or 15 showed "10 par page"
+                     over twelve rows: the size in use is always an option. --}}
+                @foreach (collect([10, 25, 50, $perPage])->unique()->sort() as $size)
                     <option value="{{ $size }}" @selected($perPage === $size)>{{ $size }} par page</option>
                 @endforeach
             </select>
