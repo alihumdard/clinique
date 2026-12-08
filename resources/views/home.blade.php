@@ -550,7 +550,7 @@
             </x-button>
         </div>
 
-        <div class="flex flex-col rounded-xl border border-primary-100 bg-primary-50/60 p-6">
+        <div class="flex flex-col rounded-xl bg-primary-50/60 p-6">
             <x-icon-badge size="sm" class="!bg-white"><x-icon name="phone" class="h-5 w-5" /></x-icon-badge>
             <h3 class="mt-4 text-base font-bold text-slate-900">Nous joindre</h3>
 
