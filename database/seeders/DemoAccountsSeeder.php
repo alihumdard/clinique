@@ -18,7 +18,7 @@ class DemoAccountsSeeder extends Seeder
     public function run(): void
     {
         $accounts = [
-            ['Administrateur', 'adminclinique@gmail.com', User::ROLE_ADMIN],
+            ['Administrateur', 'admin@clinique-fsjp.ne', User::ROLE_ADMIN],
             ['Coordinateur de la Clinique', 'editeurclinique@gmail.com', User::ROLE_COORDINATEUR],
             ['Membre de la Clinique', 'membreclinique@gmail.com', User::ROLE_MEMBRE],
         ];
@@ -34,6 +34,12 @@ class DemoAccountsSeeder extends Seeder
                 ]
             );
         }
+
+        // The Clinic signs in as admin@clinique-fsjp.ne. An earlier run of
+        // this seeder made a second administrator under the development
+        // address with the same password; it is switched off, not deleted,
+        // so anything it wrote keeps its author.
+        User::where('email', 'adminclinique@gmail.com')->update(['is_active' => false]);
 
         $this->call(RegistreSeeder::class);
     }
