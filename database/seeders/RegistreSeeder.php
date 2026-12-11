@@ -31,7 +31,7 @@ class RegistreSeeder extends Seeder
                     'name' => $name,
                     // Development password. Production accounts take at
                     // least twelve characters, renewed at first sign-in.
-                    'password' => Hash::make('registre-demo-2026'),
+                    'password' => Hash::make('password'),
                     'role' => $role,
                     'is_active' => true,
                 ]
@@ -44,7 +44,7 @@ class RegistreSeeder extends Seeder
             ['email' => 'compte-desactive@registre.test'],
             [
                 'name' => 'Ancien étudiant clinicien',
-                'password' => Hash::make('registre-demo-2026'),
+                'password' => Hash::make('password'),
                 'role' => User::ROLE_STUDENT,
                 'is_active' => false,
             ]
