@@ -23,7 +23,7 @@
 
     {{-- ============ KPIs ============ --}}
     {{-- A membre's figures are their own contributions (see publicationCounts). --}}
-    <div class="mt-6 flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+    <div class="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
         @if (auth()->user()->managesContent())
             <x-admin.stat-card icon="document" color="blue"  :value="$counts['published']" label="Actualités publiées" keep-at-zero />
             <x-admin.stat-card icon="eye"      color="green" :value="$counts['drafts']"    label="Brouillons" />
@@ -70,7 +70,7 @@
                         >
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+                    <div class="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center">
                         <div class="min-w-0 sm:shrink-0">
                             <label for="filter-category" class="sr-only">Filtrer par catégorie</label>
                             <select

@@ -40,7 +40,7 @@
         <div class="space-y-5">
 
             {{-- ============ KPIs ============ --}}
-            <div class="flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+            <div class="grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
                 <x-admin.stat-card icon="document" color="green" :value="$counts['published']" label="Pages publiées" keep-at-zero />
                 <x-admin.stat-card icon="eye-off"  color="amber" :value="$counts['drafts']"    label="Brouillons" />
                 <x-admin.stat-card icon="clock"    color="blue"  :value="$counts['scheduled']" label="Programmées" />

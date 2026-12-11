@@ -113,7 +113,7 @@
                     </div>
                 </div>
 
-                <div class="mt-5 grid grid-cols-2 gap-4">
+                <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     @php
                         $contactFields = [
                             ['id' => 'contact-address',  'name' => 'contact_address_line1',   'label' => 'Adresse',            'type' => 'text',  'icon' => 'map-pin', 'value' => config('clinique.contact.address.line1'), 'placeholder' => 'Faculté des Sciences Juridiques'],

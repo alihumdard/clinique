@@ -23,7 +23,7 @@
         <div class="space-y-5">
 
             {{-- ============ KPIs ============ --}}
-            <div class="flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+            <div class="grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
                 @unless (auth()->user()->managesContent())
                     {{-- A membre's figures are their own contributions. --}}
                     <x-admin.stat-card icon="clock" color="purple" :value="$counts['pending']" label="En attente de validation" note="chez le coordinateur" keep-at-zero />

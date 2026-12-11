@@ -24,7 +24,7 @@
         <div class="space-y-5">
 
             {{-- ============ KPIs ============ --}}
-            <div class="flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+            <div class="grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
                 <x-admin.stat-card icon="document" color="blue"  :value="$counts['published']" label="Rapports publiés" keep-at-zero />
                 <x-admin.stat-card icon="download" color="green" :value="number_format($counts['downloads'], 0, ',', ' ')" label="Téléchargements" />
                 <x-admin.stat-card icon="clock"    color="amber" :value="$counts['drafts']"    label="En brouillon" note="non publiés" />
@@ -63,7 +63,7 @@
                         ];
                     @endphp
 
-                    <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+                    <div class="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center">
                         <div class="min-w-0 sm:shrink-0">
                             <label for="reports-year" class="sr-only">Filtrer par année</label>
                             <select

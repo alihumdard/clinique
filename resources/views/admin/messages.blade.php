@@ -36,7 +36,7 @@
     <div class="mt-5 space-y-5">
 
         {{-- ============ KPIs ============ --}}
-        <div class="flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+        <div class="grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
             <x-admin.stat-card icon="chat"         color="blue"  :value="$counts['new']"     label="Nouveaux messages" note="à traiter" keep-at-zero />
             <x-admin.stat-card icon="check-circle" color="green" :value="$counts['handled']" label="Résolus" />
             <x-admin.stat-card icon="clock"        color="amber" :value="$counts['week']"    label="Reçus cette semaine" />

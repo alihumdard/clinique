@@ -24,7 +24,7 @@
         <div class="space-y-5">
 
             {{-- ============ KPIs ============ --}}
-            <div class="flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+            <div class="grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
                 <x-admin.stat-card icon="user-plus"    color="green" :value="$counts['open']"    label="Appels ouverts" note="visibles sur le site" keep-at-zero />
                 <x-admin.stat-card icon="clock"        color="amber" :value="$counts['closed']"  label="Clôturés" note="date dépassée" />
                 <x-admin.stat-card icon="document"     color="blue"  :value="$counts['drafts']"  label="Brouillons" />

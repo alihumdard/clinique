@@ -24,7 +24,7 @@
         <div class="space-y-5">
 
             {{-- ============ KPIs ============ --}}
-            <div class="flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+            <div class="grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
                 <x-admin.stat-card icon="document" color="blue"  :value="$counts['published']" label="Fiches publiées" keep-at-zero />
                 <x-admin.stat-card icon="download" color="green" :value="number_format($counts['downloads'], 0, ',', ' ')" label="Téléchargements" />
                 <x-admin.stat-card icon="folder"   color="amber" :value="$categories->count()" label="Domaines" note="organisés" />
@@ -62,7 +62,7 @@
                         ];
                     @endphp
 
-                    <div class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+                    <div class="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap sm:items-center">
                         <div class="min-w-0 sm:shrink-0">
                             <label for="guides-domain" class="sr-only">Filtrer par domaine</label>
                             <select

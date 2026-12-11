@@ -38,7 +38,7 @@
     <div class="mt-5 space-y-5">
 
         {{-- ============ KPIs ============ --}}
-        <div class="flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+        <div class="grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
             <x-admin.stat-card icon="users"   color="green" :value="number_format($counts['active'], 0, ',', ' ')" label="Abonnés actifs" note="recevront vos envois" keep-at-zero />
             <x-admin.stat-card icon="mail"    color="blue"  :value="$counts['month']" label="Nouveaux ce mois-ci" />
             <x-admin.stat-card icon="eye-off" color="amber" :value="$counts['unsubscribed']" label="Désinscrits" note="à ne pas réimporter" />
