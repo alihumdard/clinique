@@ -77,5 +77,39 @@ return Application::configure(basePath: dirname(__DIR__))
             : route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        /*
+         * An expired form token sends the visitor back instead of showing
+         * "419 CSRF token mismatch".
+         *
+         * Signing in to a second account in another tab, or leaving a page
+         * open past the session, makes every form already on screen carry
+         * a stale token. The error page left people stuck; reviewers trying
+         * one role after another met it constantly. A sign-out is simply
+         * carried out, and any other form returns to its page with what
+         * was typed and a line saying to try again.
+         */
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpException $e, \Illuminate\Http\Request $request) {
+            // Laravel turns the token mismatch into a 419 before this runs.
+            if ($e->getStatusCode() !== 419) {
+                return null;
+            }
+
+            $registre = $request->is('registre', 'registre/*');
+
+            if ($request->routeIs('admin.logout', 'registre.logout')) {
+                \Illuminate\Support\Facades\Auth::guard($registre ? 'registre' : 'web')->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return redirect()->route($registre ? 'registre.login' : 'admin.login');
+            }
+
+            if ($request->expectsJson()) {
+                return null;
+            }
+
+            return redirect()->back()
+                ->withInput($request->except(['password', 'password_confirmation', '_token']))
+                ->withErrors(['email' => 'Votre session a expiré. Veuillez réessayer.']);
+        });
     })->create();

@@ -54,7 +54,7 @@
 
     {{-- ============ KPIs ============ --}}
     {{-- Figures are illustrative until Module 2 supplies real counts. --}}
-    <div class="mt-6 flex flex-wrap gap-4 [grid-cols-2 gap-4 xl:grid-cols-4>*]:min-w-0">
+    <div class="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4 [&>*]:min-w-0">
         <x-admin.stat-card icon="document"    color="blue"   :value="$kpis['articles']"   label="Actualités publiées" />
         <x-admin.stat-card icon="play-circle" color="green"  :value="$kpis['videos']"     label="Capsules Web TV" />
         <x-admin.stat-card icon="chat"        color="amber"  :value="$kpis['messages']"   label="Messages à traiter" note="formulaire de contact" />
