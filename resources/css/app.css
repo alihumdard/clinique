@@ -323,3 +323,13 @@ summary {
     width: 0;
     height: 0;
 }
+
+/*
+ * Cropped photos keep their upper part rather than their middle: the
+ * Clinic's photos are of people, and a centred crop in a wide card cut
+ * off their heads. :where() keeps this at zero specificity, so an
+ * explicit object-top/object-center utility still wins.
+ */
+:where(img.object-cover) {
+    object-position: 50% 25%;
+}

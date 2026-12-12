@@ -76,7 +76,7 @@ class ContentSeeder extends Seeder
             [
                 'title' => 'La Clinique FSJP-UAM renforce ses partenariats',
                 'category' => 'Communiqués',
-                'image' => 'placeholders/about-hero',
+                'image' => 'placeholders/news-partenariat',
                 'published_at' => '2025-05-28 16:45',
                 'status' => 'published',
                 'excerpt' => "Une convention de partenariat a été signée afin de renforcer l'accès au droit dans les communautés rurales et d'élargir la couverture des caravanes juridiques.",
@@ -240,7 +240,7 @@ class ContentSeeder extends Seeder
             ['Entretien avec le Doyen de la FSJP sur la Clinique Juridique', 'Interviews', 'placeholders/webtv-interview', '10:36', 2100, '2025-03-20 16:00', 'published'],
             ["Témoignages : l'impact des caravanes juridiques", 'Témoignages', 'placeholders/news-2', '7:50', 1780, '2025-02-15 10:30', 'published'],
             ['Accès au droit : enjeux et perspectives', 'Émissions', 'placeholders/news-1', '9:12', 1560, '2025-01-03 12:00', 'published'],
-            ['Table ronde : justice et développement local', 'Événements officiels', 'placeholders/about-hero', '12:20', 1320, '2024-11-25 15:00', 'published'],
+            ['Table ronde : justice et développement local', 'Événements officiels', 'placeholders/about-presentation', '12:20', 1320, '2024-11-25 15:00', 'published'],
             ['Protection des enfants : que dit la loi ?', 'Sensibilisations', 'placeholders/news-candidatures', '6:45', 940, '2024-10-18 09:45', 'published'],
             ['Les mécanismes de règlement des conflits', 'Formations', 'placeholders/news-partenariat', '11:08', 1110, '2024-09-10 13:00', 'published'],
             ['Capsule : comprendre la procédure civile', 'Émissions', 'placeholders/article-highlight-1', '5:40', 0, null, 'draft'],

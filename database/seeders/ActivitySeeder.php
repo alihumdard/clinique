@@ -106,10 +106,10 @@ class ActivitySeeder extends Seeder
                 ],
             ],
             [
-                'Journée portes ouvertes', 'Événements officiels', 'placeholders/about-hero',
+                'Journée portes ouvertes', 'Événements officiels', 'placeholders/gallery-caravan-assembly',
                 'Niamey', '2025-04-02', 'published',
                 [
-                    ['placeholders/about-hero', 'Cérémonie officielle en présence des autorités'],
+                    ['placeholders/gallery-caravan-team', 'Cérémonie officielle en présence des autorités'],
                     ['placeholders/news-1', "Conférence sur l'accès au droit"],
                     ['placeholders/news-partenariat', 'Signature officielle de partenariat'],
                 ],
@@ -120,7 +120,7 @@ class ActivitySeeder extends Seeder
                 'Dosso', '2026-12-05', 'published', [],
             ],
             [
-                'Table ronde : justice et société', 'Événements officiels', 'placeholders/about-hero',
+                'Table ronde : justice et société', 'Événements officiels', 'placeholders/gallery-caravan-assembly',
                 'Niamey', '2026-11-20', 'published', [],
             ],
             // Not published: must not appear anywhere on the public site.
