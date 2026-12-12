@@ -6,7 +6,7 @@
 @section('content')
 
     <x-page-hero
-        image="placeholders/about-hero"
+        image="photos/hero-services"
         imagePosition="object-right-top"
         :title="__('Nos domaines d\'intervention')"
         subtitle="Information, orientation et accompagnement juridiques gratuits, assurés par des étudiants cliniciens encadrés par des enseignants-chercheurs et des professionnels du droit."

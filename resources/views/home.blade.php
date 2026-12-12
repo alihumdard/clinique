@@ -17,10 +17,10 @@
     {{-- Photo (full-bleed to viewport edge, independent of the content max-width) --}}
     <div class="absolute inset-y-0 right-0 hidden w-1/2 lg:block">
         <x-picture
-            path="placeholders/hero-fsjp"
+            path="photos/locaux-centre-face"
             alt=""
-            width="921"
-            height="759"
+            width="1600"
+            height="1066"
             eager
             class="absolute inset-0 h-full w-full object-cover object-center"
             aria-hidden="true"
@@ -33,10 +33,10 @@
         {{-- Mobile/tablet: photo as the hero's own background, behind the text --}}
         <div class="absolute inset-0 lg:hidden">
             <x-picture
-                path="placeholders/hero-fsjp"
+                path="photos/locaux-centre-face"
                 alt=""
-                width="921"
-                height="759"
+                width="1600"
+                height="1066"
                 eager
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 aria-hidden="true"
@@ -45,11 +45,7 @@
         </div>
 
         <div class="relative z-10 mx-auto flex w-full max-w-xl flex-col justify-center px-4 py-14 sm:px-6 lg:w-1/2 lg:max-w-2xl lg:px-8 lg:pr-0 xl:ml-auto xl:mr-0">
-            <p class="text-sm font-bold uppercase tracking-widest text-accent-600">
-                Clinique Juridique · FSJP · Université Abdou Moumouni
-            </p>
-
-            <h1 class="mt-4 text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl">
+            <h1 class="text-4xl font-extrabold leading-tight text-slate-900 sm:text-5xl">
                 L'accès au droit
                 <span class="block text-primary-600">pour tous</span>
             </h1>

@@ -60,15 +60,8 @@
                 <span class="block text-sm font-bold text-slate-900 sm:text-base">Clinique Juridique</span>
                 <span class="block text-xs font-medium text-slate-500 sm:text-sm">FSJP - UAM</span>
             </span>
-            {{-- The Faculty's own logo beside the Clinic's, as the UAM charte
-                 graphique asks, on every screen size. --}}
-            <span class="h-9 w-px bg-slate-200 sm:h-10" aria-hidden="true"></span>
-            <img
-                src="{{ asset('images/brand/fsjp-logo-112.png') }}"
-                alt="Faculté des Sciences Juridiques et Politiques, Université Abdou Moumouni"
-                class="h-10 w-10 shrink-0 object-contain sm:h-12 sm:w-12"
-                width="48" height="48"
-            >
+            {{-- The Faculty logo that stood here was removed at the Clinic's
+                 request (December 2026). --}}
         </a>
 
         <nav class="hidden items-center gap-6 lg:flex" aria-label="Navigation principale">

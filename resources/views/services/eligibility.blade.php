@@ -6,7 +6,7 @@
 @section('content')
 
     <x-page-hero
-        image="placeholders/eligibility-hero"
+        image="photos/hero-conditions"
         imagePosition="object-right-top"
         :title="__('Conditions d\'accès et gratuité')"
         subtitle="Toute personne confrontée à une difficulté juridique peut venir à la Clinique. Les consultations sont entièrement gratuites."
@@ -85,9 +85,9 @@
     <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 gap-6 rounded-xl border border-primary-100 bg-primary-50/60 p-2 lg:grid-cols-2 lg:items-stretch lg:gap-0 lg:p-0">
             <x-picture
-                path="placeholders/gratuite-image"
-                alt="Balance de la justice et avocat signant un document"
-                width="700" height="500"
+                path="photos/sensibilisation-12"
+                alt="Séance de sensibilisation de la Clinique Juridique auprès de la population"
+                width="1600" height="1066"
                 class="aspect-[4/3] w-full rounded-lg object-cover lg:aspect-auto lg:h-full lg:rounded-none lg:rounded-l-xl"
             />
 
