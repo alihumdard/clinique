@@ -67,43 +67,10 @@
                 @if(filled($activity->body))
                     <div class="mt-6 whitespace-pre-line text-base leading-relaxed text-slate-700">{{ $activity->body }}</div>
                 @endif
-
-                @if($activity->photos->isNotEmpty())
-                    <div class="mt-10 space-y-5">
-                        <x-section-label>Photos de l'activité</x-section-label>
-                        <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                            @foreach ($activity->photos as $photo)
-                                <a href="{{ $photo->url() }}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-lg">
-                                    <img src="{{ $photo->url() }}" alt="{{ $photo->caption ?: $activity->title }}" loading="lazy" class="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105">
-                                </a>
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
-
-                @if($related->isNotEmpty())
-                    <div class="mt-12 space-y-5">
-                        <x-section-label>Autres activités de cette rubrique</x-section-label>
-                        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                            @foreach ($related as $item)
-                                <x-activity-card
-                                    :stored-path="$item->image"
-                                    :category="$item->category?->name"
-                                    category-color="primary"
-                                    :date="$item->held_on?->translatedFormat('j F Y')"
-                                    :location="$item->location"
-                                    :title="$item->title"
-                                    :excerpt="$item->excerpt"
-                                    :href="route('activities.show', $item)"
-                                />
-                            @endforeach
-                        </div>
-                    </div>
-                @endif
             </div>
 
             {{-- ============ SIDEBAR ============ --}}
-            <aside class="space-y-6">
+            <aside class="space-y-6 lg:sticky lg:top-28">
                 <x-sidebar-card icon="clock" title="Activités récentes" color="amber" :tint="true">
                     <div class="space-y-4">
                         @forelse ($recent as $item)
@@ -120,6 +87,41 @@
                 </x-sidebar-card>
             </aside>
         </div>
+
+        {{-- Photos and related activities run the full width under the text, so a
+            long gallery no longer leaves an empty column beside it. --}}
+        @if($activity->photos->isNotEmpty())
+            <div class="mt-12 space-y-5">
+                <x-section-label>Photos de l'activité</x-section-label>
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                    @foreach ($activity->photos as $photo)
+                        <a href="{{ $photo->url() }}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-lg">
+                            <img src="{{ $photo->url() }}" alt="{{ $photo->caption ?: $activity->title }}" loading="lazy" class="aspect-square w-full object-cover transition-transform duration-300 hover:scale-105">
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+    
+        @if($related->isNotEmpty())
+            <div class="mt-12 space-y-5">
+                <x-section-label>Autres activités de cette rubrique</x-section-label>
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    @foreach ($related as $item)
+                        <x-activity-card
+                            :stored-path="$item->image"
+                            :category="$item->category?->name"
+                            category-color="primary"
+                            :date="$item->held_on?->translatedFormat('j F Y')"
+                            :location="$item->location"
+                            :title="$item->title"
+                            :excerpt="$item->excerpt"
+                            :href="route('activities.show', $item)"
+                        />
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </section>
 
     {{-- ============ CTA (dark) ============ --}}
