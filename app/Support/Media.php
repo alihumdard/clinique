@@ -17,7 +17,7 @@ class Media
     public static function url(?string $path, string $fallback = 'placeholders/news-1'): string
     {
         if (blank($path)) {
-            return asset("images/{$fallback}.jpg");
+            return self::asset("images/{$fallback}.jpg");
         }
 
         // An absolute address (a provider's own thumbnail) is already a URL.

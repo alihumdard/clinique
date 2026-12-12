@@ -7,7 +7,7 @@
         {{-- Decorative illustration, full bleed behind the whole hero on every breakpoint --}}
         <div
             class="absolute inset-0 bg-cover bg-center"
-            style="background-image: url('{{ asset('images/placeholders/404-illustration.jpg') }}')"
+            style="background-image: url('{{ \App\Support\Media::asset('images/placeholders/404-illustration.jpg') }}')"
             aria-hidden="true"
         ></div>
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-white" aria-hidden="true"></div>

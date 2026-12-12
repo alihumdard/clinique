@@ -64,7 +64,7 @@ class Video extends Model
         }
 
         return \App\Support\VideoLink::thumbnail($this->provider, $this->provider_id)
-            ?? asset('images/placeholders/video-featured.jpg');
+            ?? \App\Support\Media::asset('images/placeholders/video-featured.jpg');
     }
 
     /** Minutes:seconds, as the cards show it. */
