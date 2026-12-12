@@ -85,7 +85,7 @@
         <div class="grid grid-cols-1 gap-6 rounded-xl border border-rose-100 bg-rose-50/60 p-2 lg:grid-cols-2 lg:items-center lg:gap-0 lg:p-0">
             <x-picture
                 path="placeholders/scales-gavel-engagement"
-                alt="Balance de la justice et marteau de juge"
+                alt="Consultation juridique de la Clinique avec des habitants"
                 width="700" height="400"
                 class="aspect-[16/10] w-full rounded-lg object-cover lg:aspect-auto lg:h-full lg:rounded-none lg:rounded-l-xl"
             />

@@ -62,7 +62,7 @@
         <div class="relative min-h-[200px] overflow-hidden rounded-xl">
             <x-picture
                 path="placeholders/services-engagement"
-                alt="Avocat en consultation avec un client"
+                alt="Cliniciens de la Clinique Juridique en consultation"
                 width="2172" height="724"
                 class="absolute inset-0 h-full w-full object-cover"
             />
