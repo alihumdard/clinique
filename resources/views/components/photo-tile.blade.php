@@ -16,7 +16,7 @@
 ])
 
 <a
-    href="{{ $href ?? $url ?? asset('images/' . $path . '.jpg') }}"
+    href="{{ $href ?? $url ?? \App\Support\Media::asset('images/' . $path . '.jpg') }}"
     class="group relative block overflow-hidden rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
 >
     @if($storedPath !== null)

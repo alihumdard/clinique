@@ -29,13 +29,23 @@ class Media
             // The server lets browsers keep images for a month, so a file
             // replaced under the same name went on showing the old copy.
             // Its modification time in the URL changes when the file does.
-            $file = public_path("images/{$path}.jpg");
-            $version = is_file($file) ? '?v='.filemtime($file) : '';
-
-            return asset("images/{$path}.jpg").$version;
+            return self::asset("images/{$path}.jpg");
         }
 
         return Storage::disk('public')->url($path);
+    }
+
+    /**
+     * A bundled file under public/ with its modification time in the URL.
+     * The server lets browsers keep images for a month, so a file replaced
+     * under the same name, width variants included, went on showing the
+     * old copy; the version changes when the file does.
+     */
+    public static function asset(string $relative): string
+    {
+        $file = public_path($relative);
+
+        return asset($relative).(is_file($file) ? '?v='.filemtime($file) : '');
     }
 
     /** The widths scripts/make-image-variants.php writes beside an original. */
@@ -95,8 +105,8 @@ class Media
 
         $set = fn (string $extension) => implode(', ', array_map(
             fn (?int $width) => $width === null
-                ? asset("images/{$path}.{$extension}").' '.self::intrinsicWidth($path).'w'
-                : asset("images/{$path}-{$width}.{$extension}")." {$width}w",
+                ? self::asset("images/{$path}.{$extension}").' '.self::intrinsicWidth($path).'w'
+                : self::asset("images/{$path}-{$width}.{$extension}")." {$width}w",
             $steps
         ));
 

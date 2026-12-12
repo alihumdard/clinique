@@ -44,11 +44,11 @@
         <source srcset="{{ $srcset['webp'] }}" sizes="{{ $sizesAttribute }}" type="image/webp">
         <source srcset="{{ $srcset['jpeg'] }}" sizes="{{ $sizesAttribute }}" type="image/jpeg">
     @else
-        <source srcset="{{ asset($base.'.webp') }}" type="image/webp">
+        <source srcset="{{ \App\Support\Media::asset($base.'.webp') }}" type="image/webp">
     @endif
 
     <img
-        src="{{ asset($base.'.jpg') }}"
+        src="{{ \App\Support\Media::asset($base.'.jpg') }}"
         alt="{{ $alt }}"
         width="{{ $width }}"
         height="{{ $height }}"

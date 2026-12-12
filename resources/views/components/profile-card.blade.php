@@ -15,7 +15,7 @@
 ])
 
 @php
-    $src = $imageUrl ?? ($image ? asset('images/'.$image.'.jpg') : null);
+    $src = $imageUrl ?? ($image ? \App\Support\Media::asset('images/'.$image.'.jpg') : null);
     $initials = $initials ?? collect(explode(' ', $name))
         ->filter()
         ->take(2)
