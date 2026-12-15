@@ -22,10 +22,14 @@
             width="1600"
             height="1066"
             eager
-            class="absolute inset-0 h-full w-full object-cover object-center"
+            sizes="50vw"
+            class="absolute inset-0 h-full w-full object-cover object-[30%_center]"
             aria-hidden="true"
         />
-        <div class="absolute inset-0 bg-gradient-to-r from-primary-50 via-primary-50/25 to-transparent"></div>
+        {{-- The half is taller than the photo is wide, so it is cropped at the
+            sides: hold it left of centre so the sign, the door and the window
+            stay in, and fade only the first strip so the sign stays readable. --}}
+        <div class="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-primary-50 to-transparent"></div>
     </div>
 
     <div class="relative mx-auto grid max-w-7xl grid-cols-1 lg:flex lg:items-center">
@@ -37,6 +41,7 @@
                 alt=""
                 width="1600"
                 height="1066"
+                :hero="true"
                 eager
                 class="absolute inset-0 h-full w-full object-cover object-center"
                 aria-hidden="true"
