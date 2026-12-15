@@ -327,9 +327,12 @@ summary {
 /*
  * Cropped photos keep their upper part rather than their middle: the
  * Clinic's photos are of people, and a centred crop in a wide card cut
- * off their heads. :where() keeps this at zero specificity, so an
- * explicit object-top/object-center utility still wins.
+ * off their heads. It sits in the base layer, below the utilities, so
+ * an explicit object-top/object-right class still wins (an unlayered rule
+ * beats every layered one, whatever its specificity).
  */
-:where(img.object-cover) {
-    object-position: 50% 25%;
+@layer base {
+    :where(img.object-cover) {
+        object-position: 50% 25%;
+    }
 }
