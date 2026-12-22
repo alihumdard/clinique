@@ -102,7 +102,11 @@
 
     <div class="border-t border-white/10">
         <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 text-sm text-slate-300 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-            <p>&copy; {{ date('Y') }} Clinique Juridique FSJP-UAM. Tous droits réservés.</p>
+            <p>
+                &copy; {{ date('Y') }} Clinique Juridique FSJP-UAM. Tous droits réservés.
+                {{-- Asked for by GMA Consulting on every site it delivers (December 2026). --}}
+                <span class="block sm:inline sm:before:mx-2 sm:before:content-['·']">Design : GMA CONSULTING</span>
+            </p>
             <div class="flex items-center gap-4">
                 <a href="{{ route('legal.notice') }}" class="inline-block py-1 hover:text-white">Mentions légales</a>
                 <a href="{{ route('legal.privacy') }}" class="inline-block py-1 hover:text-white">Politique de confidentialité</a>
