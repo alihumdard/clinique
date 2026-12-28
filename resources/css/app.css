@@ -103,11 +103,16 @@ body {
     }
 
     .admin-shell .overflow-x-auto > table > :is(thead, tbody) > tr > :first-child:not([colspan]) {
-        padding-inline-start: 1rem;
+        padding-inline-start: 0.75rem;
     }
 
     .admin-shell .overflow-x-auto > table > :is(thead, tbody) > tr > :last-child:not([colspan]) {
-        padding-inline-end: 1rem;
+        padding-inline-end: 0.75rem;
+    }
+
+    /* "Brouillon", the longest status, still fits. */
+    .admin-shell .overflow-x-auto select.rounded-full {
+        min-width: 7.5rem;
     }
 }
 
