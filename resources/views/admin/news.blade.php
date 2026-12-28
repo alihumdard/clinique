@@ -12,7 +12,7 @@
         title="Gestion des actualités"
         :lead="auth()->user()->managesContent()
             ? 'Créez, modifiez et gérez toutes les actualités publiées sur votre site.'
-            : 'Proposez vos actualités : le coordinateur les publie après validation.'"
+            : 'Proposez vos actualités : le coordinateur les valide, les corrige et les publie.'"
         action-label="Ajouter une actualité"
         action-dialog="create-article"
         :breadcrumb="[
@@ -217,7 +217,7 @@
                                     @php $manages = auth()->user()->managesContent(); @endphp
                                     <x-admin.row-actions
                                         :label="$article->title"
-                                        :edit-dialog="$manages || in_array($article->status, ['pending', 'draft'], true) ? 'edit-article-'.$article->id : null"
+                                        :edit-dialog="$manages ? 'edit-article-'.$article->id : null"
                                         :view-href="$article->isPublic() ? route('news.show', $article) : null"
                                         :duplicate-action="$manages ? route('admin.news.duplicate', $article) : null"
                                         :delete-action="$manages ? route('admin.news.destroy', $article) : null"

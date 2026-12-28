@@ -104,7 +104,8 @@ class MembreWorkflowTest extends TestCase
         $this->assertSame(Article::STATUS_PENDING, $article->fresh()->status);
     }
 
-    public function test_a_membre_edits_their_own_pending_submission(): void
+    /** The Clinic: students propose news, only the coordinateur corrects it. */
+    public function test_a_membre_may_not_correct_even_their_own_pending_news(): void
     {
         $membre = $this->membre();
         $article = Article::create([
@@ -117,12 +118,28 @@ class MembreWorkflowTest extends TestCase
         $this->actingAs($membre)
             ->put("/admin/actualites/{$article->id}", [
                 'title' => 'Premier jet corrigé',
-                'status' => Article::STATUS_PUBLISHED,
+                'status' => Article::STATUS_PENDING,
             ])
-            ->assertRedirect();
+            ->assertForbidden();
 
-        $this->assertSame('Premier jet corrigé', $article->fresh()->title);
-        $this->assertSame(Article::STATUS_PENDING, $article->fresh()->status);
+        $this->assertSame('Premier jet', $article->fresh()->title);
+    }
+
+    public function test_a_membre_may_not_delete_news(): void
+    {
+        $membre = $this->membre();
+        $article = Article::create([
+            'title' => 'Ma proposition',
+            'slug' => 'ma-proposition',
+            'status' => Article::STATUS_PENDING,
+            'author_id' => $membre->id,
+        ]);
+
+        $this->actingAs($membre)
+            ->delete("/admin/actualites/{$article->id}")
+            ->assertForbidden();
+
+        $this->assertNotSoftDeleted($article);
     }
 
     public function test_a_membre_may_not_edit_someone_elses_submission(): void

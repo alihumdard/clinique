@@ -66,7 +66,14 @@ class ArticleController extends Controller
 
     public function update(ArticleRequest $request, Article $article): RedirectResponse
     {
-        $this->authorizeMembreEdit($request, $article);
+        // Student clinicians (membre) propose news; only the coordinateur
+        // corrects or deletes it, even before it is published (the Clinic,
+        // December 2026).
+        abort_unless(
+            $request->user()->managesContent(),
+            403,
+            'Seul le coordinateur peut corriger une actualité.'
+        );
 
         $data = $request->validated();
 
