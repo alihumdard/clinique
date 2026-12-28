@@ -54,10 +54,12 @@ many words not to invent them. So statuses are **rows**, transitions are
 (`requires_supervisor_validation`). No status is named anywhere in the
 code — not in a constant, not in a condition.
 
-What is seeded today is numbered (`Statut provisoire 01…13`) with a
-provisional path between them, so the workflow can be demonstrated. When
-the Clinic sends its list, `RegistreDossierSeeder::statuses()` is
-rewritten and **nothing else changes**. Keep it that way.
+The Clinic approved the thirteen labels in December 2026. They and the
+allowed moves live in `DossierStatus::APPROVED` / `APPROVED_TRANSITIONS`,
+written by `DossierStatus::applyApprovedList()` (called by the seeder and
+by a registre migration, which renamed the old numbered placeholders in
+place). To change a label or a move, edit those constants and ship a new
+registre migration that calls it again.
 
 ### An account is disabled, never deleted
 

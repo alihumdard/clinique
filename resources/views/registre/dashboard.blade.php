@@ -69,12 +69,10 @@
     <div class="mt-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5">
         <x-icon name="info" class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
         <div class="min-w-0 text-sm leading-relaxed text-amber-900">
-            <p class="font-bold">Deux éléments attendus de la Clinique</p>
+            <p class="font-bold">Un élément attendu de la Clinique</p>
             <p class="mt-1">
-                Les <strong>libellés des treize statuts</strong> et leurs transitions autorisées —
-                ceux affichés aujourd'hui sont provisoires — et la <strong>matrice des droits</strong>
-                des quatre profils, d'ici là tout compte actif accède à l'ensemble du registre.
-                Le plan demande expressément de ne pas les inventer.
+                Les treize statuts sont validés. Reste la <strong>matrice des droits</strong>
+                des quatre profils : d'ici là, tout compte actif accède à l'ensemble du registre.
             </p>
         </div>
     </div>
