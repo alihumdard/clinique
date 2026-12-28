@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+/* Headings font (Outfit, SIL OFL): the Clinic asked for Stolzl, a paid face
+   it has no licence for, and left the choice to us (December 2026). Served
+   from the build, not from Google; only the Latin file (~35 Ko) is fetched. */
+@import '@fontsource-variable/outfit';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
@@ -8,6 +12,8 @@
 @theme {
     /* System font stack: zero network weight, matches perf budget (page < 500 Ko) */
     --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+    /* Titles only: body text keeps the system font, light and easy to read. */
+    --font-display: 'Outfit Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
     /*
      * Charte graphique de l'UAM: bleu ciel #0299ee, rouge #ee0000, noir.
@@ -50,6 +56,12 @@ html {
 body {
     @apply font-sans text-gray-800 antialiased;
     overflow-x: clip;
+}
+
+@layer base {
+    h1, h2, h3 {
+        font-family: var(--font-display);
+    }
 }
 
 /*
