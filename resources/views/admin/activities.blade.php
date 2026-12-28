@@ -178,7 +178,7 @@
 
                                     <td class="px-3 py-3">
                                         @if($activity->location)
-                                            <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-slate-600">
+                                            <span class="inline-flex max-w-[10rem] items-center gap-1.5 text-sm text-slate-600">
                                                 <x-icon name="map-pin" class="h-4 w-4 shrink-0 text-slate-400" />
                                                 {{ $activity->location }}
                                             </span>

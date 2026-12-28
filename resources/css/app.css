@@ -95,6 +95,23 @@ body {
     background-color: #f8fafc;
 }
 
+/* On a laptop screen the pinned column then sat over the Statut pill.
+   Every column stays; the cells just give up some of their side padding
+   so the row fits. */
+@media (max-width: 1535.98px) {
+    .admin-shell .overflow-x-auto > table > :is(thead, tbody) > tr > :not([colspan]) {
+        padding-inline: 0.375rem;
+    }
+
+    .admin-shell .overflow-x-auto > table > :is(thead, tbody) > tr > :first-child:not([colspan]) {
+        padding-inline-start: 1rem;
+    }
+
+    .admin-shell .overflow-x-auto > table > :is(thead, tbody) > tr > :last-child:not([colspan]) {
+        padding-inline-end: 1rem;
+    }
+}
+
 /* Room between a select's text and its arrow.
 
    These keep the browser's own arrow (appearance: auto) rather than a

@@ -187,7 +187,7 @@
                                     </td>
 
                                     <td class="px-3 py-3 text-sm text-slate-500">
-                                        {{ number_format($video->views, 0, ',', ' ') }}
+                                        {{ number_format($video->views, 0, ',', "\u{202F}") }}
                                     </td>
 
                                     <td class="whitespace-nowrap px-3 py-3 text-sm leading-tight text-slate-500">
