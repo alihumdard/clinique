@@ -110,7 +110,7 @@
                 </p>
 
                 <div class="overflow-x-auto">
-                    <table data-hide-compact="1 2 6" class="w-full text-left">
+                    <table class="w-full text-left">
                         <thead>
                             <tr class="whitespace-nowrap border-y border-slate-100 text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 <th scope="col" class="w-12 px-5 py-3">

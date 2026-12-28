@@ -95,23 +95,6 @@ body {
     background-color: #f8fafc;
 }
 
-/* On a laptop screen the pinned Actions column then covered the Statut
-   column. Each wide listing names, in data-hide-compact, the columns it
-   can do without (the row number, views, author, format...): below
-   1536px they are left out, so the whole row fits without scrolling. */
-@media (max-width: 1535.98px) {
-    .admin-shell table[data-hide-compact~="1"] > :is(thead, tbody) > tr > :nth-child(1):not([colspan]),
-    .admin-shell table[data-hide-compact~="2"] > :is(thead, tbody) > tr > :nth-child(2):not([colspan]),
-    .admin-shell table[data-hide-compact~="3"] > :is(thead, tbody) > tr > :nth-child(3):not([colspan]),
-    .admin-shell table[data-hide-compact~="4"] > :is(thead, tbody) > tr > :nth-child(4):not([colspan]),
-    .admin-shell table[data-hide-compact~="5"] > :is(thead, tbody) > tr > :nth-child(5):not([colspan]),
-    .admin-shell table[data-hide-compact~="6"] > :is(thead, tbody) > tr > :nth-child(6):not([colspan]),
-    .admin-shell table[data-hide-compact~="7"] > :is(thead, tbody) > tr > :nth-child(7):not([colspan]),
-    .admin-shell table[data-hide-compact~="8"] > :is(thead, tbody) > tr > :nth-child(8):not([colspan]) {
-        display: none;
-    }
-}
-
 /* Room between a select's text and its arrow.
 
    These keep the browser's own arrow (appearance: auto) rather than a

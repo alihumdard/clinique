@@ -63,7 +63,7 @@
         {{-- ============ TABLE ============ --}}
         <section class="rounded-xl border border-slate-200 bg-white">
             <div class="overflow-x-auto">
-                <table data-hide-compact="4" class="w-full text-left text-sm">
+                <table class="w-full text-left text-sm">
                     <thead>
                         <tr class="whitespace-nowrap border-y border-slate-100 text-xs font-semibold uppercase tracking-wide text-slate-500">
                             <th scope="col" class="px-5 py-3">Nom</th>
