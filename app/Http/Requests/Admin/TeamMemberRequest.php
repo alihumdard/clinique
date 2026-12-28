@@ -10,6 +10,8 @@ class TeamMemberRequest extends FormRequest
 {
     /** The groups the public team page is divided into. */
     public const DEPARTMENTS = [
+        // Asked for by the Clinic in December 2026, shown above the coordinator.
+        'conseil' => 'Membres du conseil de la clinique',
         'direction' => 'Direction',
         'enseignants' => 'Encadrants',
         'etudiants' => 'Étudiants membres',

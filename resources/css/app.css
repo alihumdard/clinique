@@ -77,6 +77,24 @@ body {
     position: relative;
 }
 
+/* The Actions column (Modifier, Aperçu, Dupliquer, Supprimer) is the
+   last one of every listing, and on a laptop screen the wider tables
+   (Web TV, Actualités) pushed it past the right edge: the Clinic could
+   not find the delete button at all (December 2026). It now stays pinned
+   to the right of the scrolling wrapper, whatever the table's width.
+   A colspan cell is the empty-state row, which spans the whole table. */
+.admin-shell .overflow-x-auto > table > :is(thead, tbody) > tr > :last-child:not([colspan]) {
+    position: sticky;
+    right: 0;
+    z-index: 1;
+    background-color: #fff;
+    box-shadow: inset 1px 0 0 #f1f5f9, -8px 0 8px -8px rgb(15 23 42 / 0.12);
+}
+
+.admin-shell .overflow-x-auto > table > tbody > tr:hover > :last-child:not([colspan]) {
+    background-color: #f8fafc;
+}
+
 /* Room between a select's text and its arrow.
 
    These keep the browser's own arrow (appearance: auto) rather than a

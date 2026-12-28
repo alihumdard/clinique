@@ -68,6 +68,28 @@
         </div>
     </section>
 
+    {{-- ============ CONSEIL DE LA CLINIQUE ============ --}}
+    @if(($groups['conseil'] ?? collect())->isNotEmpty())
+        <section class="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
+            <x-eyebrow>Conseil</x-eyebrow>
+            <h2 class="mt-2 text-2xl font-bold text-slate-900">Membres du conseil de la clinique</h2>
+
+            <div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                @foreach ($groups['conseil'] as $member)
+                    <x-profile-card
+                        size="card"
+                        :image-url="$member->hasPhoto() ? $member->photoUrl() : null"
+                        :name="$member->name"
+                        :role="$member->role"
+                        :bio="$member->bio"
+                        :email="$member->email"
+                        :initials="$member->initials()"
+                    />
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     {{-- ============ DIRECTION ============ --}}
     @if(($groups['direction'] ?? collect())->isNotEmpty())
         <section class="bg-slate-50 py-12 sm:py-16">
