@@ -20,8 +20,14 @@ Registre, what is deliberately missing). This file holds the working rules.
   copy-paste command, in a code block, and let them run it:
 
 ```
-cd /var/www/clinique && git pull origin main && npm run build && php artisan migrate --force && php artisan config:cache && php artisan view:clear && sudo systemctl restart $(systemctl list-units --type=service --no-legend | grep -o -E 'php[0-9.]*-fpm' | head -1)
+cd /var/www/clinique && git pull origin main && npm run build && php artisan migrate --force && php artisan migrate --database=registre --path=database/migrations/registre --force && php artisan config:cache && php artisan route:cache && php artisan view:clear && sudo systemctl restart $(systemctl list-units --type=service --no-legend | grep -o -E 'php[0-9.]*-fpm' | head -1)
 ```
+
+- The server keeps a **route cache**: without `route:cache` in the deploy,
+  a new or changed route (or its middleware) is not live — the Registre
+  permission middleware was ignored once for this reason (December 2026).
+- Registre migrations are not picked up by the plain `migrate`; the second
+  `migrate` line runs them.
 
 - **Never** put `php artisan config:clear` in a deploy command: it once left
   the live site without its APP_KEY (500 on every page). Use `config:cache`.
