@@ -189,7 +189,7 @@
                     @endif
 
                                     <option value="{{ $status->id }}">
-                                        {{ $status->label }}@if($status->is_terminal) — clôture @endif
+                                        {{ $status->label }}@if($status->is_terminal && ! str_starts_with($status->label, 'Clôtur')) — clôture @endif
                                         @if($status->requires_supervisor_validation) — exige la validation de l'encadrant @endif
                                     </option>
 
