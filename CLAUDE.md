@@ -28,7 +28,12 @@ cd /var/www/clinique && git pull origin main && npm run build && php artisan mig
 - **Never** run `key:generate` on the server: it would make the encrypted
   Registre data unreadable.
 - If `git pull` fails with "Permission denied":
-  `sudo chown -R hxpeed:www-data /var/www/clinique` then retry.
+  `sudo chown -R hxpeed:www-data /var/www/clinique` then retry, and always
+  follow it with
+  `sudo chmod -R ug+rwX storage bootstrap/cache && sudo find storage bootstrap/cache -type d -exec chmod g+s {} +`.
+  Without the group write bit PHP (www-data) cannot save uploads, and Laravel
+  drops a failed image silently: the row saves with the placeholder picture
+  (happened to actualités and rapports annuels, December 2026).
 - Always restart PHP-FPM after a deploy (opcache keeps old code).
 
 ## Accounts used for review
