@@ -19,13 +19,18 @@ class DashboardController extends Controller
 {
     public function __invoke(): View
     {
+        $user = Auth::guard('registre')->user();
+
+        // An encadrant or a student sees the figures of their own
+        // dossiers, and nothing of the online requests (matrice des droits).
         return view('registre.dashboard', [
-            'user' => Auth::guard('registre')->user(),
+            'user' => $user,
+            'manages' => $user->managesRegistre(),
             'pendingSubmissions' => PresaisineSubmission::pending()->count(),
             'totalSubmissions' => PresaisineSubmission::count(),
-            'openDossiers' => Dossier::open()->count(),
-            'overdueDossiers' => Dossier::overdue()->count(),
-            'recentDossiers' => Dossier::with(['status', 'applicant'])
+            'openDossiers' => Dossier::visibleTo($user)->open()->count(),
+            'overdueDossiers' => Dossier::visibleTo($user)->overdue()->count(),
+            'recentDossiers' => Dossier::visibleTo($user)->with(['status', 'applicant'])
                 ->latest()
                 ->limit(5)
                 ->get(),

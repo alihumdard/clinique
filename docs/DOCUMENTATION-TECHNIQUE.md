@@ -277,11 +277,6 @@ qui ne l'a pas demandé.
 
 **De la Clinique :**
 
-- les **libellés exacts des treize statuts** et leurs transitions autorisées —
-  le cycle de vie fonctionne aujourd'hui sur des statuts provisoires numérotés,
-  que leur liste remplacera sans changer une ligne de code ;
-- la **matrice des droits** des quatre profils du registre — tout compte actif
-  accède pour l'instant à l'ensemble du registre, et chaque geste est journalisé ;
 - les identifiants SMTP, le nom de l'hébergeur, les contenus et chiffres réels.
 
 **De l'UAM :**

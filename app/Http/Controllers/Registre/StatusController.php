@@ -14,13 +14,14 @@ use RuntimeException;
 /**
  * Changing a dossier's status.
  *
- * Who may make which move is part of the matrice des autorisations the
- * Clinic has yet to approve. What is already enforced is the workflow
- * itself: only a declared transition, never past the supervisor's
- * validation, and always recorded.
+ * Who may make which move is the matrice des droits (December 2026), on
+ * the account; the workflow adds its own rules: only a declared
+ * transition, never past the supervisor's validation, always recorded.
  */
 class StatusController extends Controller
 {
+    use Concerns\ChecksDossierAccess;
+
     public function __construct(private DossierWorkflow $workflow) {}
 
     public function update(Request $request, Dossier $dossier): RedirectResponse
@@ -37,6 +38,14 @@ class StatusController extends Controller
 
         if (! $target) {
             return back()->withErrors(['status_id' => "Ce statut n'existe pas."]);
+        }
+
+        $this->authorizeDossier($dossier);
+
+        // Matrice des droits: closing is the coordinateur's; validating
+        // and sending the answer are the encadrant's.
+        if (! $this->agent()->mayMoveTo($dossier, $target)) {
+            return back()->withErrors(['status_id' => "Votre profil ne permet pas de passer ce dossier à ce statut."]);
         }
 
         try {

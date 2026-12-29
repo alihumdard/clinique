@@ -22,8 +22,12 @@ use Illuminate\Validation\Rule;
  */
 class DocumentController extends Controller
 {
+    use Concerns\ChecksDossierAccess;
+
     public function store(Request $request, Dossier $dossier): RedirectResponse
     {
+        $this->authorizeDossier($dossier);
+
         $data = $request->validate([
             'kind' => ['required', Rule::in([
                 DossierDocument::KIND_SIGNED_MANDATE,

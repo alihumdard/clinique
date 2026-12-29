@@ -16,8 +16,12 @@ use Illuminate\Support\Facades\Auth;
  */
 class DeadlineController extends Controller
 {
+    use Concerns\ChecksDossierAccess;
+
     public function store(Request $request, Dossier $dossier): RedirectResponse
     {
+        $this->authorizeDossier($dossier);
+
         $data = $request->validate([
             'label' => ['required', 'string', 'max:160'],
             'due_at' => ['required', 'date'],
@@ -38,6 +42,8 @@ class DeadlineController extends Controller
 
     public function complete(Dossier $dossier, DossierDeadline $deadline): RedirectResponse
     {
+        $this->authorizeDossier($dossier);
+
         abort_unless($deadline->dossier_id === $dossier->id, 404);
 
         if ($deadline->completed_at === null) {

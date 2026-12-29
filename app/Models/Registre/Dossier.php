@@ -112,6 +112,26 @@ class Dossier extends Model
         return $this->isValidated();
     }
 
+    /**
+     * The dossiers an account may see: all of them for whoever runs the
+     * Registre, the ones they are currently assigned to for an encadrant
+     * or a student (matrice des droits, December 2026).
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        if ($user->managesRegistre()) {
+            return $query;
+        }
+
+        if (! $user->mayReadDossiers()) {
+            return $query->whereRaw('1 = 0');
+        }
+
+        return $query->whereHas('assignments', function (Builder $assignment) use ($user) {
+            $assignment->whereNull('ended_at')->where('user_id', $user->id);
+        });
+    }
+
     /** A deadline passed with nothing marked done. */
     public function scopeOverdue(Builder $query): Builder
     {

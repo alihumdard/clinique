@@ -54,27 +54,33 @@ Route::prefix('registre')->name('registre.')->group(function () {
         | a dossier and moves the attachments to it, or refused, which
         | removes them. Both are recorded in the access log.
         */
-        Route::get('/demandes', [SubmissionController::class, 'index'])->name('submissions');
-        Route::get('/demandes/{submission}', [SubmissionController::class, 'show'])->name('submissions.show');
-        Route::post('/demandes/{submission}/accepter', [SubmissionController::class, 'accept'])->name('submissions.accept');
-        Route::post('/demandes/{submission}/refuser', [SubmissionController::class, 'refuse'])->name('submissions.refuse');
-        Route::get('/demandes/{submission}/piece/{attachment}', [SubmissionController::class, 'attachment'])->name('submissions.attachment');
+        // Matrice des droits: the coordinateur's, like opening a dossier,
+        // the assignments and the export below.
+        Route::middleware('registre.can:manage')->group(function () {
+            Route::get('/demandes', [SubmissionController::class, 'index'])->name('submissions');
+            Route::get('/demandes/{submission}', [SubmissionController::class, 'show'])->name('submissions.show');
+            Route::post('/demandes/{submission}/accepter', [SubmissionController::class, 'accept'])->name('submissions.accept');
+            Route::post('/demandes/{submission}/refuser', [SubmissionController::class, 'refuse'])->name('submissions.refuse');
+            Route::get('/demandes/{submission}/piece/{attachment}', [SubmissionController::class, 'attachment'])->name('submissions.attachment');
+        });
 
         /*
         | Dossiers. The export is declared before the {dossier} route so
-        | "export" is not read as a reference.
+        | "export" is not read as a reference. An encadrant or a student
+        | sees the list and the dossiers they are assigned to; the
+        | controllers check that dossier by dossier.
         */
         Route::get('/dossiers', [DossierController::class, 'index'])->name('dossiers');
-        Route::get('/dossiers/export', [DossierController::class, 'export'])->name('dossiers.export');
+        Route::get('/dossiers/export', [DossierController::class, 'export'])->middleware('registre.can:manage')->name('dossiers.export');
         // Walk-in: declared before {dossier} so "nouveau" is not read as
         // a reference.
-        Route::get('/dossiers/nouveau', [DossierController::class, 'create'])->name('dossiers.create');
-        Route::post('/dossiers', [DossierController::class, 'store'])->name('dossiers.store');
+        Route::get('/dossiers/nouveau', [DossierController::class, 'create'])->middleware('registre.can:manage')->name('dossiers.create');
+        Route::post('/dossiers', [DossierController::class, 'store'])->middleware('registre.can:manage')->name('dossiers.store');
         Route::get('/dossiers/{dossier}', [DossierController::class, 'show'])->name('dossiers.show');
         Route::get('/dossiers/{dossier}/document/{document}', [DossierController::class, 'document'])->name('dossiers.document');
 
-        Route::post('/dossiers/{dossier}/affectations', [AssignmentController::class, 'store'])->name('assignments.store');
-        Route::post('/dossiers/{dossier}/affectations/{assignment}/terminer', [AssignmentController::class, 'end'])->name('assignments.end');
+        Route::post('/dossiers/{dossier}/affectations', [AssignmentController::class, 'store'])->middleware('registre.can:manage')->name('assignments.store');
+        Route::post('/dossiers/{dossier}/affectations/{assignment}/terminer', [AssignmentController::class, 'end'])->middleware('registre.can:manage')->name('assignments.end');
 
         Route::post('/dossiers/{dossier}/echeances', [DeadlineController::class, 'store'])->name('deadlines.store');
         Route::post('/dossiers/{dossier}/echeances/{deadline}/faite', [DeadlineController::class, 'complete'])->name('deadlines.complete');
@@ -90,6 +96,10 @@ Route::prefix('registre')->name('registre.')->group(function () {
 
         });
 
+        // Accounts and the access log: the administrateur technique's and
+        // the coordinateur's (matrice des droits).
+        Route::middleware('registre.can:administer')->group(function () {
+
         // Read-only, by design: nothing edits or deletes a line.
         Route::get('/journal', [AuditLogController::class, 'index'])->name('journal');
 
@@ -104,6 +114,8 @@ Route::prefix('registre')->name('registre.')->group(function () {
         Route::put('/comptes/{account}', [AccountController::class, 'update'])->name('accounts.update');
         Route::put('/comptes/{account}/mot-de-passe', [AccountController::class, 'password'])->name('accounts.password');
         Route::post('/comptes/{account}/activation', [AccountController::class, 'toggle'])->name('accounts.toggle');
+
+        });
 
         // Your own account, which every profile needs.
         Route::get('/mon-compte', [ProfileController::class, 'edit'])->name('profile');

@@ -22,20 +22,20 @@
             // Hidden from the IT administrator on real data, like the routes.
             'dossiers' => true,
             'items' => [
-                ['label' => 'Demandes en ligne', 'icon' => 'mail', 'route' => 'registre.submissions'],
+                ['label' => 'Demandes en ligne', 'icon' => 'mail', 'route' => 'registre.submissions', 'can' => 'manage'],
                 ['label' => 'Dossiers', 'icon' => 'folder', 'route' => 'registre.dossiers'],
             ],
         ],
         [
             'label' => 'Suivi',
             'items' => [
-                ['label' => "Journal d'accès", 'icon' => 'lock-shield', 'route' => 'registre.journal'],
+                ['label' => "Journal d'accès", 'icon' => 'lock-shield', 'route' => 'registre.journal', 'can' => 'administer'],
             ],
         ],
         [
             'label' => 'Comptes',
             'items' => [
-                ['label' => 'Comptes du registre', 'icon' => 'users', 'route' => 'registre.accounts'],
+                ['label' => 'Comptes du registre', 'icon' => 'users', 'route' => 'registre.accounts', 'can' => 'administer'],
                 ['label' => 'Mon compte', 'icon' => 'user', 'route' => 'registre.profile'],
             ],
         ],
@@ -81,8 +81,19 @@
 
     <div class="relative min-h-0 flex-1">
         <nav class="admin-sidebar-scroll h-full overflow-y-auto overscroll-contain px-3 py-4">
+            @php
+                // Matrice des droits: a menu shows only what the profile may open.
+                $registreUser = auth('registre')->user();
+                $mayUse = fn (array $item) => match ($item['can'] ?? null) {
+                    'manage' => (bool) $registreUser?->managesRegistre(),
+                    'administer' => (bool) $registreUser?->administersRegistre(),
+                    default => true,
+                };
+            @endphp
             @foreach ($navGroups as $group)
-                @continue(($group['dossiers'] ?? false) && ! auth('registre')->user()?->mayReadDossiers())
+                @continue(($group['dossiers'] ?? false) && ! $registreUser?->mayReadDossiers())
+                @php $group['items'] = array_values(array_filter($group['items'], $mayUse)); @endphp
+                @continue($group['items'] === [])
                 @if($group['label'])
                     <p class="px-3 pb-2 pt-4 text-[11px] font-bold uppercase tracking-wider text-slate-300">
                         {{ $group['label'] }}

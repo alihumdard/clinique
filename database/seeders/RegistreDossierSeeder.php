@@ -40,8 +40,9 @@ class RegistreDossierSeeder extends Seeder
 
         $statuses = DossierStatus::orderBy('position')->get();
         $coordinator = User::where('role', User::ROLE_COORDINATOR)->first();
-        $supervisor = User::where('role', User::ROLE_SUPERVISOR)->first();
-        $student = User::where('role', User::ROLE_STUDENT)->first();
+        $supervisor = User::active()->where('role', User::ROLE_SUPERVISOR)->first();
+        // An active account: the review student signs in and sees their dossiers.
+        $student = User::active()->where('role', User::ROLE_STUDENT)->first();
 
         if ($statuses->isEmpty() || ! $coordinator) {
             $this->command?->warn('Comptes du registre absents : lancez RegistreSeeder d\'abord.');

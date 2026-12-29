@@ -55,6 +55,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\EnsureAdministrator::class,
             'coordinateur' => \App\Http\Middleware\EnsureCoordinateur::class,
             'registre.dossiers' => \App\Http\Middleware\EnsureRegistreDataAccess::class,
+            'registre.can' => \App\Http\Middleware\EnsureRegistrePermission::class,
         ]);
 
         // Public site is served over HTTPS in production; force it there

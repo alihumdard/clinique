@@ -61,6 +61,29 @@ by a registre migration, which renamed the old numbered placeholders in
 place). To change a label or a move, edit those constants and ship a new
 registre migration that calls it again.
 
+### The matrice des droits lives on the Registre user
+
+Approved by the Clinic on 29 December 2026. The rules are methods on
+`App\Models\Registre\User` (`managesRegistre`, `administersRegistre`,
+`mayOpen`, `mayValidate`, `mayMoveTo`) and `Dossier::visibleTo()`:
+
+- coordinateur: every dossier, the online requests, opening, assignments,
+  every status, export, accounts and journal;
+- encadrant / étudiant: only dossiers they are **currently assigned to**
+  (an ended assignment closes it to them). Both write the analysis, add
+  documents and deadlines, and move statuses; nobody but the coordinateur
+  gives a terminal status, and only the dossier's encadrant (or the
+  coordinateur) validates the analysis or gives `reponse-validee` /
+  `reponse-transmise` (`User::SUPERVISOR_STATUSES`);
+- administrateur technique: accounts and journal; on real data no
+  dossier at all, on the test database the same as the coordinateur
+  (the earlier approved access level).
+
+Whole screens are guarded by the `registre.can:manage|administer`
+middleware; anything about one dossier is checked in the controller
+(`Concerns\ChecksDossierAccess`). The screens offer only what the profile
+may do. Tests: `tests/Feature/Registre/PermissionMatrixTest.php`.
+
 ### An account is disabled, never deleted
 
 Both in the CMS and in the registre. Deleting a CMS account would blank
@@ -323,8 +346,6 @@ did nothing. Verify on a fresh connection, a moment later.
 
 | | Why |
 | --- | --- |
-| Permission matrix enforcement | The Clinic has not approved it. Every registre account currently sees everything, and every action is logged. |
-| Real status labels | Same reason; the mechanism is in place. |
 | Dossier retention (5 years / 1 year) | Both count from a closure the thirteen statuses define. |
 | Backups, the registre's own subdomain | UAM IT's. |
 | Rich-text editor | Not asked for by the plan; a library costs 45–200 Ko against a performance budget. |

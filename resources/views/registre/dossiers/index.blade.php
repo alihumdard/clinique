@@ -13,6 +13,8 @@
             </p>
         </div>
 
+        {{-- Export and opening a dossier: the coordinateur's (matrice des droits). --}}
+        @if(auth('registre')->user()->managesRegistre())
         <div class="flex flex-wrap items-center gap-2">
             <a
                 href="{{ route('registre.dossiers.export', request()->query()) }}"
@@ -28,6 +30,7 @@
                 Nouveau dossier
             </a>
         </div>
+        @endif
     </div>
 
     {{-- ============ RECHERCHE ET FILTRES ============ --}}

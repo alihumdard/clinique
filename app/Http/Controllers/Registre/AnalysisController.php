@@ -18,15 +18,17 @@ use Illuminate\Support\Facades\Auth;
  * (returnableToApplicant); what this controller does is move the
  * analysis through the two steps it has to pass first.
  *
- * Which accounts may write an analysis and which may validate one is the
- * matrice des autorisations the Clinic still has to approve. One rule is
- * enforced already, because it is in the plan rather than in the matrix:
- * the person who submitted an analysis does not validate their own.
+ * Matrice des droits (December 2026): whoever is assigned to the dossier
+ * writes the analysis; its encadrant, or the coordinateur, validates it.
  */
 class AnalysisController extends Controller
 {
+    use Concerns\ChecksDossierAccess;
+
     public function save(Request $request, Dossier $dossier): RedirectResponse
     {
+        $this->authorizeDossier($dossier);
+
         $data = $request->validate([
             'analysis' => ['required', 'string', 'max:20000'],
         ], [], ['analysis' => 'analyse']);
@@ -49,7 +51,11 @@ class AnalysisController extends Controller
 
     public function validateAnalysis(Dossier $dossier): RedirectResponse
     {
-        $agent = Auth::guard('registre')->user();
+        $agent = $this->agent();
+
+        // Matrice des droits: the encadrant of this dossier validates,
+        // or the coordinateur; a student never does.
+        abort_unless($agent->mayValidate($dossier), 403, "La validation de l'analyse revient à l'encadrant du dossier.");
 
         if ($dossier->analysis_submitted_at === null) {
             return back()->withErrors(['analysis' => "Aucune analyse n'a encore été soumise."]);

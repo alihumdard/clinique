@@ -17,15 +17,15 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 /**
  * The dossiers: the list, one dossier, and the spreadsheet export.
  *
- * Who may see which dossier is the "matrice des autorisations" the
- * Clinic has yet to approve — a student clinician is to see "uniquement
- * les dossiers qui lui sont affectés". Until that matrix exists, every
- * signed-in account sees the list, and every consultation, download and
- * export is written to the access log, so the record of who saw what is
- * already being kept.
+ * Matrice des droits (December 2026): the coordinateur sees every
+ * dossier and exports; an encadrant or a student sees only the dossiers
+ * they are currently assigned to. Every consultation, download and
+ * export is written to the access log.
  */
 class DossierController extends Controller
 {
+    use Concerns\ChecksDossierAccess;
+
     public function index(Request $request): View
     {
         $dossiers = $this->filtered($request)
@@ -40,9 +40,9 @@ class DossierController extends Controller
             'statuses' => DossierStatus::orderBy('position')->get(),
             'filters' => $request->only(['q', 'statut', 'urgence', 'retard']),
             'counts' => [
-                'open' => Dossier::open()->count(),
-                'overdue' => Dossier::overdue()->count(),
-                'total' => Dossier::count(),
+                'open' => Dossier::visibleTo($this->agent())->open()->count(),
+                'overdue' => Dossier::visibleTo($this->agent())->overdue()->count(),
+                'total' => Dossier::visibleTo($this->agent())->count(),
             ],
         ]);
     }
@@ -70,6 +70,10 @@ class DossierController extends Controller
 
     public function show(Dossier $dossier): View
     {
+        $this->authorizeDossier($dossier);
+
+        $agent = $this->agent();
+
         // Opening a case file is itself a sensitive action.
         AuditLog::record('dossier.viewed', $dossier, ['reference' => $dossier->reference]);
 
@@ -86,9 +90,14 @@ class DossierController extends Controller
             'agents' => User::active()->orderBy('name')->get(),
             // Only the moves the Clinic allows from where the dossier
             // stands; the screen offers nothing the workflow refuses.
+            // and, of those, the ones this profile may give.
             'nextStatuses' => $dossier->status
                 ? $dossier->status->allowedNext()->orderBy('position')->get()
+                    ->filter(fn ($status) => $agent->mayMoveTo($dossier, $status))
+                    ->values()
                 : collect(),
+            'manages' => $agent->managesRegistre(),
+            'mayValidate' => $agent->mayValidate($dossier),
             'log' => AuditLog::with('user')
                 ->where('subject_type', 'Dossier')
                 ->where('subject_id', $dossier->id)
@@ -154,6 +163,8 @@ class DossierController extends Controller
      */
     public function document(Dossier $dossier, DossierDocument $document): StreamedResponse
     {
+        $this->authorizeDossier($dossier);
+
         abort_unless($document->dossier_id === $dossier->id, 404);
         abort_unless(Storage::disk('local')->exists($document->path), 404);
 
@@ -169,6 +180,7 @@ class DossierController extends Controller
     private function filtered(Request $request)
     {
         return Dossier::query()
+            ->visibleTo($this->agent())
             ->when($request->query('q'), function ($query, $term) {
                 $query->where(function ($inner) use ($term) {
                     $inner->where('reference', 'like', "%{$term}%")

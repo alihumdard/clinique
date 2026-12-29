@@ -11,7 +11,7 @@
     />
 
     {{-- 4 stat cards — ref style: horizontal, icon left, arrow right --}}
-    <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div @class(["mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2", "xl:grid-cols-4" => $manages])>
 
         {{-- Total dossiers --}}
         <a href="{{ route('registre.dossiers') }}" class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-primary-300 hover:shadow-sm">
@@ -25,6 +25,7 @@
             <x-icon name="arrow-right" class="h-4 w-4 shrink-0 text-slate-400" />
         </a>
 
+        @if($manages)
         {{-- Demandes en attente --}}
         <a href="{{ route('registre.submissions', ['statut' => 'en_attente']) }}" class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-amber-300 hover:shadow-sm">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
@@ -37,6 +38,7 @@
             </div>
             <x-icon name="arrow-right" class="h-4 w-4 shrink-0 text-slate-400" />
         </a>
+        @endif
 
         {{-- Dossiers en retard --}}
         <div class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5">
@@ -50,6 +52,7 @@
             </div>
         </div>
 
+        @if($manages)
         {{-- Demandes reçues --}}
         <a href="{{ route('registre.submissions') }}" class="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 transition hover:border-purple-300 hover:shadow-sm">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
@@ -62,20 +65,24 @@
             </div>
             <x-icon name="arrow-right" class="h-4 w-4 shrink-0 text-slate-400" />
         </a>
+        @endif
 
     </div>
 
-    {{-- Warning banner --}}
-    <div class="mt-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-5">
-        <x-icon name="info" class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
-        <div class="min-w-0 text-sm leading-relaxed text-amber-900">
-            <p class="font-bold">Un élément attendu de la Clinique</p>
-            <p class="mt-1">
-                Les treize statuts sont validés. Reste la <strong>matrice des droits</strong>
-                des quatre profils : d'ici là, tout compte actif accède à l'ensemble du registre.
-            </p>
-        </div>
+    {{-- What this profile works on (matrice des droits, December 2026). --}}
+    @unless($manages)
+    <div class="mt-5 flex items-start gap-3 rounded-xl border border-primary-100 bg-primary-50/60 p-5">
+        <x-icon name="info" class="mt-0.5 h-5 w-5 shrink-0 text-primary-600" />
+        <p class="min-w-0 text-sm leading-relaxed text-slate-700">
+            Vous voyez les dossiers qui vous sont affectés.
+            @if($user->role === \App\Models\Registre\User::ROLE_STUDENT)
+                Vous rédigez l'analyse et l'envoyez à votre encadrant, qui la valide.
+            @else
+                En tant qu'encadrant, vous corrigez et validez l'analyse avant l'envoi de la réponse.
+            @endif
+        </p>
     </div>
+    @endunless
 
     {{-- Recent dossiers table --}}
     @if($recentDossiers->isNotEmpty())
@@ -126,12 +133,17 @@
 
             <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 @php
-                    $shortcuts = [
-                        ['Demandes en ligne', 'Examiner une pré-saisine et ouvrir un dossier', 'mail', route('registre.submissions')],
-                        ['Dossiers', 'Rechercher, filtrer, exporter', 'folder', route('registre.dossiers')],
-                        ['Nouveau dossier', 'Pour une personne reçue à la permanence', 'plus', route('registre.dossiers.create')],
-                        ["Journal d'accès", 'Qui a consulté quoi, et quand', 'lock-shield', route('registre.journal')],
-                    ];
+                    $shortcuts = $manages
+                        ? [
+                            ['Demandes en ligne', 'Examiner une pré-saisine et ouvrir un dossier', 'mail', route('registre.submissions')],
+                            ['Dossiers', 'Rechercher, filtrer, exporter', 'folder', route('registre.dossiers')],
+                            ['Nouveau dossier', 'Pour une personne reçue à la permanence', 'plus', route('registre.dossiers.create')],
+                            ["Journal d'accès", 'Qui a consulté quoi, et quand', 'lock-shield', route('registre.journal')],
+                        ]
+                        : [
+                            ['Mes dossiers', 'Les dossiers qui vous sont affectés', 'folder', route('registre.dossiers')],
+                            ['Mon compte', 'Vos informations et votre mot de passe', 'user', route('registre.profile')],
+                        ];
                 @endphp
 
                 @foreach ($shortcuts as [$label, $text, $icon, $href])
