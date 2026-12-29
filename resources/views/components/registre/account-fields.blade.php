@@ -47,7 +47,7 @@
         @endforeach
     </select>
     <p class="mt-1.5 text-xs text-slate-500">
-        Les droits attachés à chaque profil sont en attente de validation par la Clinique.
+        Un encadrant ou un étudiant ne voit que les dossiers qui lui sont affectés.
     </p>
 </div>
 
