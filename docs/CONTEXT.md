@@ -68,7 +68,11 @@ Approved by the Clinic on 29 December 2026. The rules are methods on
 `mayOpen`, `mayValidate`, `mayMoveTo`) and `Dossier::visibleTo()`:
 
 - coordinateur: every dossier, the online requests, opening, assignments,
-  every status, export, accounts and journal;
+  every status, export, accounts and journal, and deleting a dossier
+  (asked by the Clinic, 30 December 2026). A delete is a soft delete to
+  the corbeille (`/registre/dossiers/corbeille`), restorable, logged as
+  `dossier.deleted` / `dossier.restored`; there is no permanent delete,
+  and the reference is never reused (it comes from a sequence);
 - encadrant / étudiant: only dossiers they are **currently assigned to**
   (an ended assignment closes it to them). Both write the analysis, add
   documents and deadlines, and move statuses; nobody but the coordinateur

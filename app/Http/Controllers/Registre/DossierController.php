@@ -108,6 +108,47 @@ class DossierController extends Controller
     }
 
     /**
+     * Suppression by the coordinateur (asked by the Clinic, December
+     * 2026). Soft delete: the dossier leaves every list and count but
+     * keeps its documents, assignments and history, and the corbeille
+     * brings it back. Its reference is never handed out again — the
+     * numbers come from a sequence, not from counting rows.
+     */
+    public function destroy(Dossier $dossier): \Illuminate\Http\RedirectResponse
+    {
+        $dossier->delete();
+
+        AuditLog::record('dossier.deleted', $dossier, ['reference' => $dossier->reference]);
+
+        return redirect()
+            ->route('registre.dossiers')
+            ->with('registre_message', "Dossier {$dossier->reference} placé dans la corbeille. Il peut être restauré depuis la corbeille.");
+    }
+
+    public function trash(): View
+    {
+        return view('registre.dossiers.trash', [
+            'dossiers' => Dossier::onlyTrashed()
+                ->with(['applicant', 'status'])
+                ->latest('deleted_at')
+                ->paginate(20),
+        ]);
+    }
+
+    public function restore(Dossier $dossier): \Illuminate\Http\RedirectResponse
+    {
+        abort_unless($dossier->trashed(), 404);
+
+        $dossier->restore();
+
+        AuditLog::record('dossier.restored', $dossier, ['reference' => $dossier->reference]);
+
+        return redirect()
+            ->route('registre.dossiers.show', $dossier)
+            ->with('registre_message', "Dossier {$dossier->reference} restauré.");
+    }
+
+    /**
      * "Fournir la recherche, les filtres et l'export vers un tableur."
      *
      * Streamed rather than built in memory: the export is the whole

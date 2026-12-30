@@ -76,6 +76,13 @@ Route::prefix('registre')->name('registre.')->group(function () {
         // a reference.
         Route::get('/dossiers/nouveau', [DossierController::class, 'create'])->middleware('registre.can:manage')->name('dossiers.create');
         Route::post('/dossiers', [DossierController::class, 'store'])->middleware('registre.can:manage')->name('dossiers.store');
+        // Corbeille: a deleted dossier is soft-deleted and can be restored;
+        // the coordinateur's (matrice des droits, suppression asked by the
+        // Clinic, December 2026). Declared before {dossier} so "corbeille"
+        // is not read as a reference.
+        Route::get('/dossiers/corbeille', [DossierController::class, 'trash'])->middleware('registre.can:manage')->name('dossiers.trash');
+        Route::post('/dossiers/{dossier}/restaurer', [DossierController::class, 'restore'])->middleware('registre.can:manage')->withTrashed()->name('dossiers.restore');
+        Route::delete('/dossiers/{dossier}', [DossierController::class, 'destroy'])->middleware('registre.can:manage')->name('dossiers.destroy');
         Route::get('/dossiers/{dossier}', [DossierController::class, 'show'])->name('dossiers.show');
         Route::get('/dossiers/{dossier}/document/{document}', [DossierController::class, 'document'])->name('dossiers.document');
 

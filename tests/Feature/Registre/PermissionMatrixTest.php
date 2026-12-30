@@ -302,4 +302,73 @@ class PermissionMatrixTest extends TestCase
             ->assertSee('Demandes en attente')
             ->assertDontSee('matrice des droits');
     }
+
+    // ------------------------------------------------ suppression (corbeille)
+
+    public function test_the_coordinator_deletes_a_dossier_to_the_corbeille_and_restores_it(): void
+    {
+        $coordinator = $this->account(User::ROLE_COORDINATOR);
+        $dossier = $this->dossier();
+
+        $this->actingAs($coordinator, 'registre')
+            ->get('/registre/dossiers/'.$dossier->reference)
+            ->assertOk()
+            ->assertSee('Supprimer le dossier');
+
+        $this->actingAs($coordinator, 'registre')
+            ->delete('/registre/dossiers/'.$dossier->reference)
+            ->assertRedirect('/registre/dossiers');
+
+        $this->assertSoftDeleted($dossier->fresh() ?? Dossier::withTrashed()->find($dossier->id));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'dossier.deleted', 'subject_id' => $dossier->id], 'registre');
+
+        $this->actingAs($coordinator, 'registre')
+            ->get('/registre/dossiers')
+            ->assertDontSee(route('registre.dossiers.show', $dossier->reference));
+
+        $this->actingAs($coordinator, 'registre')
+            ->get('/registre/dossiers/corbeille')
+            ->assertOk()
+            ->assertSee($dossier->reference);
+
+        $this->actingAs($coordinator, 'registre')
+            ->post('/registre/dossiers/'.$dossier->reference.'/restaurer')
+            ->assertRedirect('/registre/dossiers/'.$dossier->reference);
+
+        $this->assertNotSoftDeleted(Dossier::find($dossier->id));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'dossier.restored', 'subject_id' => $dossier->id], 'registre');
+    }
+
+    public function test_an_encadrant_or_a_student_cannot_delete_or_see_the_corbeille(): void
+    {
+        $dossier = $this->dossier();
+
+        foreach ([User::ROLE_SUPERVISOR => DossierAssignment::ROLE_SUPERVISOR, User::ROLE_STUDENT => DossierAssignment::ROLE_STUDENT] as $role => $as) {
+            $user = $this->account($role);
+            $this->assign($dossier, $user, $as);
+
+            $this->actingAs($user, 'registre')
+                ->get('/registre/dossiers/'.$dossier->reference)
+                ->assertOk()
+                ->assertDontSee('Supprimer le dossier');
+
+            $this->actingAs($user, 'registre')->delete('/registre/dossiers/'.$dossier->reference)->assertForbidden();
+            $this->actingAs($user, 'registre')->get('/registre/dossiers/corbeille')->assertForbidden();
+        }
+
+        $this->assertNotSoftDeleted($dossier);
+    }
+
+    public function test_a_deleted_dossier_cannot_be_opened_and_its_reference_is_not_reused(): void
+    {
+        $coordinator = $this->account(User::ROLE_COORDINATOR);
+        $dossier = $this->dossier();
+        $dossier->delete();
+
+        $this->actingAs($coordinator, 'registre')
+            ->get('/registre/dossiers/'.$dossier->reference)
+            ->assertNotFound();
+
+        $this->assertNotSame($dossier->reference, $this->dossier()->reference);
+    }
 }

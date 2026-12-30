@@ -398,6 +398,30 @@
                     @endforelse
                 </ul>
             </div>
+
+            {{-- Suppression: the coordinateur's (matrice des droits). The
+                 dossier goes to the corbeille, from which it can be restored. --}}
+            @if($manages)
+                <div class="rounded-xl border border-rose-200 bg-white p-5">
+                    <h2 class="text-sm font-bold text-slate-900">Supprimer le dossier</h2>
+                    <p class="mt-1.5 text-xs leading-relaxed text-slate-600">
+                        Le dossier est placé dans la corbeille, avec ses documents et son historique. Il peut être restauré.
+                    </p>
+                    <form
+                        method="POST"
+                        action="{{ route('registre.dossiers.destroy', $dossier) }}"
+                        class="mt-3"
+                        data-confirm="Supprimer le dossier {{ $dossier->reference }} ?&#10;Il sera placé dans la corbeille ; vous pourrez le restaurer."
+                    >
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="inline-flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100">
+                            <x-icon name="trash" class="h-4 w-4" />
+                            Supprimer
+                        </button>
+                    </form>
+                </div>
+            @endif
         </aside>
     </div>
 

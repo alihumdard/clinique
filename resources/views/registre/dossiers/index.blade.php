@@ -17,6 +17,14 @@
         @if(auth('registre')->user()->managesRegistre())
         <div class="flex flex-wrap items-center gap-2">
             <a
+                href="{{ route('registre.dossiers.trash') }}"
+                class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+                <x-icon name="trash" class="h-4 w-4" />
+                Corbeille
+            </a>
+
+            <a
                 href="{{ route('registre.dossiers.export', request()->query()) }}"
                 class="rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
             >

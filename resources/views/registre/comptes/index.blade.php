@@ -26,7 +26,7 @@
     <div class="mt-5 rounded-lg border border-primary-100 bg-primary-50/60 px-4 py-3 text-sm leading-relaxed text-slate-700">
         <p class="font-semibold text-slate-900">Droits de chaque profil</p>
         <ul class="mt-1.5 space-y-0.5">
-            <li><strong>Coordinateur :</strong> tous les dossiers, création, modification, tous les statuts, affectations, export.</li>
+            <li><strong>Coordinateur :</strong> tous les dossiers, création, modification, suppression (corbeille), tous les statuts, affectations, export.</li>
             <li><strong>Encadrant :</strong> ses dossiers, correction et validation de l'analyse, autorise l'envoi de la réponse.</li>
             <li><strong>Étudiant :</strong> ses dossiers, rédige l'analyse, ajoute documents et échéances, envoie à l'encadrant.</li>
             <li><strong>Administrateur technique :</strong> comptes et journal d'accès, sans le contenu des dossiers.</li>
