@@ -2,13 +2,18 @@
     <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-[1.3fr_1fr_1fr_1fr] lg:gap-x-6">
             <div class="col-span-2 lg:col-span-1">
-                <a href="{{ route('home') }}" class="flex items-center gap-3">
-                    <img src="{{ asset('images/brand/logo.png') }}" alt="Clinique Juridique FSJP - UAM" class="h-11 w-11 shrink-0 rounded-full object-cover" width="44" height="44">
-                    <span class="leading-tight">
-                        <span class="block text-lg font-bold text-white">Clinique Juridique</span>
-                        <span class="block text-sm font-medium text-slate-300">FSJP - UAM</span>
-                    </span>
-                </a>
+                <div class="flex items-center gap-4">
+                    <a href="{{ route('home') }}" class="flex items-center gap-3">
+                        <img src="{{ asset('images/brand/logo.png') }}" alt="Clinique Juridique FSJP - UAM" class="h-11 w-11 shrink-0 rounded-full object-cover" width="44" height="44">
+                        <span class="leading-tight">
+                            <span class="block text-lg font-bold text-white">Clinique Juridique</span>
+                            <span class="block text-sm font-medium text-slate-300">FSJP - UAM</span>
+                        </span>
+                    </a>
+                    {{-- The University asked for its logo beside the Clinic's (December 2026). --}}
+                    <span class="h-10 w-px shrink-0 bg-white/20" aria-hidden="true"></span>
+                    <img src="{{ \App\Support\Media::asset('images/partners/uam.png') }}" alt="Université Abdou Moumouni" title="Université Abdou Moumouni" class="h-12 w-12 shrink-0 rounded-full bg-white object-contain p-0.5" width="48" height="48" loading="lazy">
+                </div>
                 <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
                     Au service de la justice, de la communauté<br>et de la formation des futurs professionnels du droit.
                 </p>
