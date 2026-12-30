@@ -65,7 +65,9 @@ return [
     |
     */
 
-    'timezone' => 'UTC',
+    // Niger time (UTC+1, no daylight saving), so the journal, the corbeille
+    // and every date the Clinic reads match the clock in Niamey (December 2026).
+    'timezone' => 'Africa/Niamey',
 
     /*
     |--------------------------------------------------------------------------
